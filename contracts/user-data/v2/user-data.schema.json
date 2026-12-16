@@ -3193,7 +3193,26 @@
       "title": "MethodRead",
       "type": "object"
     },
-    "MethodReadConsent": {
+    "MethodReadLookup": {
+      "properties": {
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodReadReceipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "receipt"
+      ],
+      "title": "MethodReadLookup",
+      "type": "object"
+    },
+    "MethodReadReceipt": {
       "additionalProperties": false,
       "properties": {
         "expires_at": {
@@ -3201,15 +3220,120 @@
           "title": "Expires At",
           "type": "string"
         },
+        "grant_id": {
+          "format": "uuid",
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "in_flight": {
+          "minimum": 0,
+          "title": "In Flight",
+          "type": "integer"
+        },
+        "method_call_id": {
+          "format": "uuid",
+          "title": "Method Call Id",
+          "type": "string"
+        },
+        "preview_id": {
+          "format": "uuid",
+          "title": "Preview Id",
+          "type": "string"
+        },
         "read": {
           "$ref": "#/$defs/MethodRead"
+        },
+        "released": {
+          "minimum": 0,
+          "title": "Released",
+          "type": "integer"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revoked At"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "revoked",
+            "expired"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "withdrawal_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Withdrawal Id"
         }
       },
       "required": [
         "read",
-        "expires_at"
+        "expires_at",
+        "sha256",
+        "grant_id",
+        "revision",
+        "method_call_id",
+        "state",
+        "revoked_at",
+        "preview_id",
+        "withdrawal_id",
+        "in_flight",
+        "released"
       ],
-      "title": "MethodReadConsent",
+      "title": "MethodReadReceipt",
+      "type": "object"
+    },
+    "MethodWithdrawal": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "preview_id": {
+          "format": "uuid",
+          "title": "Preview Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation_id",
+        "revision",
+        "preview_id"
+      ],
+      "title": "MethodWithdrawal",
       "type": "object"
     },
     "MetricDefinitionRead": {
