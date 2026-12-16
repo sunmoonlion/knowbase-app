@@ -238,50 +238,6 @@
       "title": "BranchRead",
       "type": "object"
     },
-    "BulkUseIn": {
-      "additionalProperties": false,
-      "properties": {
-        "material_ids": {
-          "items": {
-            "type": "string"
-          },
-          "maxItems": 200,
-          "minItems": 1,
-          "title": "Material Ids",
-          "type": "array"
-        },
-        "on": {
-          "title": "On",
-          "type": "boolean"
-        },
-        "use": {
-          "maxLength": 80,
-          "minLength": 3,
-          "title": "Use",
-          "type": "string"
-        }
-      },
-      "required": [
-        "material_ids",
-        "use",
-        "on"
-      ],
-      "title": "BulkUseIn",
-      "type": "object"
-    },
-    "BulkUseRead": {
-      "properties": {
-        "done": {
-          "title": "Done",
-          "type": "integer"
-        }
-      },
-      "required": [
-        "done"
-      ],
-      "title": "BulkUseRead",
-      "type": "object"
-    },
     "CandidateRead": {
       "properties": {
         "basis": {
@@ -3022,17 +2978,6 @@
         "description": {
           "$ref": "#/$defs/DescriptionRead"
         },
-        "legacy_app": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Legacy App"
-        },
         "license": {
           "enum": [
             "self",
@@ -3077,8 +3022,7 @@
         "description",
         "current_version",
         "created_at",
-        "deleted",
-        "legacy_app"
+        "deleted"
       ],
       "title": "MaterialRead",
       "type": "object"
@@ -5816,23 +5760,6 @@
         "task_date"
       ],
       "title": "TaskParamsIn",
-      "type": "object"
-    },
-    "UseIn": {
-      "additionalProperties": false,
-      "description": "展示给 `app:knowbench` / `app:knowlab`、交给 `market`、绑给 `expert:<专家>`。",
-      "properties": {
-        "use": {
-          "maxLength": 80,
-          "minLength": 3,
-          "title": "Use",
-          "type": "string"
-        }
-      },
-      "required": [
-        "use"
-      ],
-      "title": "UseIn",
       "type": "object"
     },
     "UseRead": {
