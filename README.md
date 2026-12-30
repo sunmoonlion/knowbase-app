@@ -52,5 +52,4 @@ uv run pytest -q
 `package.json` 为准。跨仓迁移、契约、镜像与运行时状态以 `k8s` 仓库的
 architecture-v2 权威文档为准。
 
-开发环境晋级生产的配置分层与检查表见
-[dev-to-prod-deploy](dev-to-prod-deploy/README.md)。
+构建入口见 [平台构建配方](../sunmoonun/infrastructure/build/build.yaml)，部署声明见 [GitOps](../sunmoonun/gitops/)。
