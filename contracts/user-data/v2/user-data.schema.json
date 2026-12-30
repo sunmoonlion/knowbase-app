@@ -1397,6 +1397,135 @@
       "title": "DataTable",
       "type": "object"
     },
+    "Delivery": {
+      "additionalProperties": false,
+      "properties": {
+        "beneficiary": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Beneficiary",
+          "type": "string"
+        },
+        "can_retain": {
+          "title": "Can Retain",
+          "type": "boolean"
+        },
+        "delivery": {
+          "format": "uuid",
+          "title": "Delivery",
+          "type": "string"
+        },
+        "expert_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expert Id"
+        },
+        "expert_version": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expert Version"
+        },
+        "file": {
+          "format": "uuid",
+          "title": "File",
+          "type": "string"
+        },
+        "grant_ref": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grant Ref"
+        },
+        "incomplete": {
+          "title": "Incomplete",
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "run": {
+          "format": "uuid",
+          "title": "Run",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "task": {
+          "format": "uuid",
+          "title": "Task",
+          "type": "string"
+        },
+        "task_finished_at": {
+          "format": "date-time",
+          "title": "Task Finished At",
+          "type": "string"
+        },
+        "task_started_at": {
+          "format": "date-time",
+          "title": "Task Started At",
+          "type": "string"
+        },
+        "version": {
+          "exclusiveMinimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "beneficiary",
+        "task",
+        "run",
+        "delivery",
+        "revision",
+        "file",
+        "version",
+        "sha256",
+        "name",
+        "task_started_at",
+        "task_finished_at",
+        "incomplete",
+        "can_retain"
+      ],
+      "title": "Delivery",
+      "type": "object"
+    },
     "DescriptionIn": {
       "additionalProperties": false,
       "description": "本人填的描述；整份替换。`confirm` 勾了才算用户确认过（参与解析）。",
@@ -2398,6 +2527,53 @@
         "raw"
       ],
       "title": "FactsIn",
+      "type": "object"
+    },
+    "Filing": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "material_id": {
+          "title": "Material Id",
+          "type": "string"
+        },
+        "operation": {
+          "format": "uuid",
+          "title": "Operation",
+          "type": "string"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        },
+        "request_digest": {
+          "title": "Request Digest",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "version_no": {
+          "exclusiveMinimum": 0,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "origin",
+        "request_digest",
+        "material_id",
+        "version_no",
+        "sha256",
+        "created_at"
+      ],
+      "title": "Filing",
       "type": "object"
     },
     "FreezeIn": {

@@ -9,7 +9,7 @@
     "knowfeed-app"
   ],
   "files": {
-    "user-data.schema.json": "5cae5ccf5df19dea6ba44faf8e331f0b846548ab6f6a81b9f2313f722d0578c7"
+    "user-data.schema.json": "2e8237913721c08c537dbcaff65030b4c2e47e8b5f94bab75b3ed473497f2506"
   },
   "compatibility": {
     "requests": "exact-fields-v2",
