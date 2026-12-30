@@ -1,43 +1,5 @@
 {
   "$defs": {
-    "AccountIn": {
-      "additionalProperties": false,
-      "description": "本人第一次进 knowbase web端看过开关、点了一下：开或关都算依据。",
-      "properties": {
-        "default_display": {
-          "title": "Default Display",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "default_display"
-      ],
-      "title": "AccountIn",
-      "type": "object"
-    },
-    "AccountRead": {
-      "properties": {
-        "default_display": {
-          "title": "Default Display",
-          "type": "boolean"
-        },
-        "displays_by_default": {
-          "title": "Displays By Default",
-          "type": "boolean"
-        },
-        "seen": {
-          "title": "Seen",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "default_display",
-        "seen",
-        "displays_by_default"
-      ],
-      "title": "AccountRead",
-      "type": "object"
-    },
     "AddNeedsIn": {
       "additionalProperties": false,
       "properties": {
