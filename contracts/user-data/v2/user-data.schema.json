@@ -4058,6 +4058,84 @@
       "title": "PublicOriginalRead",
       "type": "object"
     },
+    "PurchaseCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "buyer": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Buyer",
+          "type": "string"
+        },
+        "material_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Material Id",
+          "type": "string"
+        },
+        "seller": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Seller",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "transaction_ref": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Transaction Ref",
+          "type": "string"
+        },
+        "version_no": {
+          "maximum": 999999999,
+          "minimum": 1,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seller",
+        "material_id",
+        "buyer",
+        "transaction_ref",
+        "version_no",
+        "sha256"
+      ],
+      "title": "PurchaseCheck",
+      "type": "object"
+    },
+    "PurchaseChecksIn": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PurchaseCheck"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "role": {
+          "enum": [
+            "buyer",
+            "seller"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "items"
+      ],
+      "title": "PurchaseChecksIn",
+      "type": "object"
+    },
     "PurchaseIdentity": {
       "additionalProperties": false,
       "properties": {
@@ -4135,6 +4213,47 @@
         "transaction_ref"
       ],
       "title": "PurchaseIn",
+      "type": "object"
+    },
+    "PurchaseLocation": {
+      "properties": {
+        "holding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Holding Id"
+        },
+        "transaction_ref": {
+          "title": "Transaction Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transaction_ref",
+        "holding_id"
+      ],
+      "title": "PurchaseLocation",
+      "type": "object"
+    },
+    "PurchaseLocationsRead": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PurchaseLocation"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "PurchaseLocationsRead",
       "type": "object"
     },
     "PurchaseRead": {
