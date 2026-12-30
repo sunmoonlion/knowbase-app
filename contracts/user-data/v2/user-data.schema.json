@@ -4773,6 +4773,138 @@
       "title": "RawFactIn",
       "type": "object"
     },
+    "ReadingPin": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "pages",
+            "text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rendition_no": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Rendition No",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rendition_no",
+        "sha256"
+      ],
+      "title": "ReadingPin",
+      "type": "object"
+    },
+    "ReadingReference": {
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "lines",
+            "table",
+            "pages"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "format": "uuid",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "purpose": {
+          "enum": [
+            "chat",
+            "work",
+            "expert"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "reference": {
+          "format": "uuid",
+          "title": "Reference",
+          "type": "string"
+        },
+        "rendition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReadingPin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "sheet": {
+          "title": "Sheet",
+          "type": "integer"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start"
+        },
+        "version_no": {
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reference",
+        "purpose",
+        "material_id",
+        "version_no",
+        "sha256",
+        "rendition",
+        "kind",
+        "sheet",
+        "number",
+        "start",
+        "end",
+        "expires_at"
+      ],
+      "title": "ReadingReference",
+      "type": "object"
+    },
     "ReferenceIn": {
       "additionalProperties": false,
       "properties": {

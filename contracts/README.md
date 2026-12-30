@@ -52,6 +52,12 @@ A lookup never repeats it. A favorite locator confers no access, does not
 create a holding and is removed only from the owner's library. The additions
 to the schema are PublicCard, PublicCards, FavoriteDecision and FavoriteReceipt.
 
+KnowBench checks GET /reading-references/{reference} with the same user's
+exchanged token. ReadingReference and ReadingPin identify the original version,
+reading, row and optional half-open Unicode range for one purpose. The reference
+expires after 15 minutes and can be withdrawn. Checking it returns no text or
+notes and grants no right to disclose data or execute a task.
+
 Collected-original delivery returns additive `readings` and `renditions` fields:
 only ready kinds and their latest ready rendition number, digest and processor version,
 scoped to each beneficiary's material/content version. `has_readings` retains its legacy
