@@ -43,6 +43,15 @@ consumer-driven contract tests before accepting a provider release.
 
 ## User data v4 (`user-data/v2`, SDD 0043)
 
+KnowMart uses its exchanged user token for GET /public-cards (name filter,
+one-based page, up to 20 cards), POST /favorites (operation, material_id,
+version_no and expected revision) and GET /favorites/{operation}. All paths
+are relative to /api/internal/v2/user-data. Each response is private and
+uncacheable. KnowBase returns the original receipt on an identical decision.
+A lookup never repeats it. A favorite locator confers no access, does not
+create a holding and is removed only from the owner's library. The additions
+to the schema are PublicCard, PublicCards, FavoriteDecision and FavoriteReceipt.
+
 Collected-original delivery returns additive `readings` and `renditions` fields:
 only ready kinds and their latest ready rendition number, digest and processor version,
 scoped to each beneficiary's material/content version. `has_readings` retains its legacy

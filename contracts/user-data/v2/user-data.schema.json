@@ -2529,6 +2529,81 @@
       "title": "FactsIn",
       "type": "object"
     },
+    "FavoriteDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "material_id": {
+          "format": "uuid",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "operation": {
+          "format": "uuid",
+          "title": "Operation",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 2147483646,
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "version_no": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "material_id",
+        "version_no",
+        "revision"
+      ],
+      "title": "FavoriteDecision",
+      "type": "object"
+    },
+    "FavoriteReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "material_id": {
+          "format": "uuid",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "operation": {
+          "format": "uuid",
+          "title": "Operation",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 2147483646,
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "version_no": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "material_id",
+        "version_no",
+        "revision",
+        "saved"
+      ],
+      "title": "FavoriteReceipt",
+      "type": "object"
+    },
     "Filing": {
       "additionalProperties": false,
       "properties": {
@@ -4203,6 +4278,66 @@
         "version_no"
       ],
       "title": "ProcessingGrantIn",
+      "type": "object"
+    },
+    "PublicCard": {
+      "properties": {
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "material_id": {
+          "format": "uuid",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "version_no": {
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "material_id",
+        "name",
+        "version_no",
+        "channel",
+        "revision",
+        "saved"
+      ],
+      "title": "PublicCard",
+      "type": "object"
+    },
+    "PublicCards": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PublicCard"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "more": {
+          "title": "More",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "items",
+        "more"
+      ],
+      "title": "PublicCards",
       "type": "object"
     },
     "PublicOriginalRead": {
