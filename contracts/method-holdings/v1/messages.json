@@ -1,0 +1,192 @@
+{
+  "HoldingNotice": {
+    "additionalProperties": false,
+    "properties": {
+      "author": {
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Author",
+        "type": "string"
+      },
+      "conditions": {
+        "items": {
+          "maxLength": 20000,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "maxItems": 60,
+        "title": "Conditions",
+        "type": "array"
+      },
+      "digest": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Digest",
+        "type": "string"
+      },
+      "inputs": {
+        "items": {
+          "maxLength": 20000,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "maxItems": 100,
+        "title": "Inputs",
+        "type": "array"
+      },
+      "issued_at": {
+        "format": "date-time",
+        "title": "Issued At",
+        "type": "string"
+      },
+      "kind": {
+        "enum": [
+          "tool",
+          "expert"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "method_id": {
+        "format": "uuid",
+        "title": "Method Id",
+        "type": "string"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "outputs": {
+        "items": {
+          "maxLength": 20000,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "maxItems": 100,
+        "title": "Outputs",
+        "type": "array"
+      },
+      "proof": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Proof",
+        "type": "string"
+      },
+      "purpose": {
+        "maxLength": 20000,
+        "pattern": "\\S",
+        "title": "Purpose",
+        "type": "string"
+      },
+      "subject": {
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Subject",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 20000,
+        "pattern": "\\S",
+        "title": "Title",
+        "type": "string"
+      },
+      "version": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Version",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "title",
+      "purpose",
+      "inputs",
+      "outputs",
+      "conditions",
+      "method_id",
+      "version",
+      "digest",
+      "kind",
+      "operation",
+      "subject",
+      "author",
+      "proof",
+      "issued_at"
+    ],
+    "title": "HoldingNotice",
+    "type": "object"
+  },
+  "HoldingReceipt": {
+    "additionalProperties": false,
+    "properties": {
+      "conflict": {
+        "title": "Conflict",
+        "type": "boolean"
+      },
+      "digest": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Digest",
+        "type": "string"
+      },
+      "holding_id": {
+        "format": "uuid",
+        "title": "Holding Id",
+        "type": "string"
+      },
+      "kind": {
+        "enum": [
+          "tool",
+          "expert"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "method_id": {
+        "format": "uuid",
+        "title": "Method Id",
+        "type": "string"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "origin_id": {
+        "format": "uuid",
+        "title": "Origin Id",
+        "type": "string"
+      },
+      "payload_sha256": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Payload Sha256",
+        "type": "string"
+      },
+      "proof": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Proof",
+        "type": "string"
+      },
+      "version": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Version",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "method_id",
+      "version",
+      "digest",
+      "kind",
+      "operation",
+      "holding_id",
+      "origin_id",
+      "proof",
+      "payload_sha256",
+      "conflict"
+    ],
+    "title": "HoldingReceipt",
+    "type": "object"
+  }
+}
