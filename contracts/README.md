@@ -58,15 +58,17 @@ reading, row and optional half-open Unicode range for one purpose. The reference
 expires after 15 minutes and can be withdrawn. Checking it returns no text or
 notes and grants no right to disclose data or execute a task.
 
-Collected-original delivery requires `readings` and `renditions` for every
-beneficiary and demand item. They describe the ready kinds for that specific
-copy and version, with the current approved edition number, digest and rule.
-KnowFeed processes only missing requested kinds. Each beneficiary gets a
-separate grant for each reading of their own copy.
+For original delivery, KnowFeed verifies `PublicOriginalRead` or one
+`CollectedOriginalRead` per beneficiary and demand item. Both attest to the
+accepted material, version, creation flag and SHA-256. The private receipt also
+identifies the beneficiary and item. Neither attests to any reading. Public
+references accept only the subject and item reference. KnowFeed verifies the
+recorded count in `ReferencesRead` before requesting processing.
 
 - Schema: `user-data/v2/user-data.schema.json`, generated from
   `knowbase-backend/app/app/interfaces/schemas/` (`user_library.py`,
-  `user_runs.py`, `user_resolution.py`); `tests/test_user_library_contract.py`
+  `user_runs.py`, `user_resolution.py`) and the shared models in
+  `app/domain/processing_order.py`. `tests/test_user_library_contract.py`
   keeps it byte-identical. `user-data/v1` (per user x app partitions, SDD 0042)
   was removed on 2026-10-28 (decisions ⑰); all apps call v2.
 - All paths are under `/api/internal/v2/user-data`. Materials are no longer
@@ -93,7 +95,7 @@ selected app. It does not change earlier versions or grant runtime access.
 | knowlab | `knowbase:user-data-grant-test` | test and platform run grants (a machine rerun grant may also carry the test set's public originals, the author's references and frozen bindings next to the `platform:knowlab:rerun:` items, and may carry none of the latter: `platform_use` names the process then, and the user's consent to that process must still be live; an operator grant carries platform items only), ending platform processes, reading whether a process's consent is still there (`GET /service/platform-processes/{kind}/{ref}?subject=`, read-only, `live` = how many items are still consented; 0 means the user withdrew it in knowbase) |
 | knowlab | `knowbase:user-data-directory` | pushing the expert directory, freezing bindings at delivery (each frozen item comes back with its pinned version's `sha256` and the licence at that moment, for the manifest v2 `bindings`; a version is frozen once: freezing it again returns what was frozen the first time, version, licence and digest alike; `preview: true` returns what would be frozen without writing, for the pre-check), checking the bindings before review (`/service/expert-bindings/check`, read-only; items may carry `basis_ref` = `expert:<id>@<version>` to also get the licence frozen with it as `frozen_license`); voiding a freeze that never reached knowmart (`POST /experts/{id}/versions/{v}/freeze/void`, refused with 409 `frozen_in_use` once anyone but the author was granted on it); raising a frozen licence when turning own use public (`POST /experts/{id}/versions/{v}/frozen/{material}/license` with `{author, license, attest: true}`: upward only, the current licence must reach the target, logged in the material's licence history) |
 | knowbench, knowlab | `knowbase:user-data-output` | writing the output zone |
-| knowfeed | `knowbase:user-data-supply` | pending processing, processing grants, renditions, checking confirmations, checking a subscription scope consent is still live before making new requests |
+| knowfeed | `knowbase:user-data-supply` | handoff checks, pending processing, processing grants, renditions, checking confirmations, checking a subscription scope consent is still live before making new requests |
 | knowbench, knowlab, knowfeed | `knowbase:user-data-read` | reading by run grant, releasing grants |
 | knowmart | `knowbase:user-data-purchase` | recording a purchase as a holding, checking the exact active trade lines for either party in batches of up to 200 (`POST /service/purchases/check`, read-only, no grants), checking in bulk whether listed material is still offered (`/service/market-offers/check`, read-only); checking an expert's bindings when a manifest arrives and in the periodic sweep (`/service/expert-bindings/check`, read-only: per item `live` / `deleted` / `disabled` / `gone`, the author's licence, the frozen licence when `basis_ref` is given, and `shareable` = live and at least `via_expert`, the frozen licence included; SDD 0043 section 4.3) |
 
@@ -121,6 +123,18 @@ attempt. GET with `?operation=` retrieves the original receipt. The upload
 checkbox requests only applicable body and page text. Table extraction needs
 separate approval.
 
+For each disclosed or collected delivery the KnowFeed fetch worker and its
+scheduled checks call `GET /processing/handoffs/{handoff}` with
+`knowbase:user-data-supply`. Send the ASCII JSON `HandoffItem` in
+`X-SunMoon-Item` with the same handoff, subject, item reference, material,
+version, digest, requested reading kinds and any required facts.
+`HandoffResult` binds the request digest to a result per kind. A ready reading
+identifies the approved operation, rule, edition and digest. A table under
+review reports evidence, balance, mapping or missing fields. Verify both the
+request digest and the complete set of requested kinds. Only an explicit
+`missing` with a matching rule can lead to a new order. The scheduled check
+only reads. It never resubmits a delivery, issues a grant or orders a file.
+
 KnowFeed consumes [reading-orders/v1](reading-orders/v1/orders.json) with
 `knowbase:user-data-supply`. All sources use a single `ProcessingOrder` with
 owner, material ID, version number, operation UUID, reading kind and rule.
@@ -128,8 +142,7 @@ For uploads and approved retries, take the complete order from
 `GET /processing/pending`. Keep the handoff on a retry of a supplied reading.
 Read only the authorized original. Do not contact the channel or reissue the
 failed operation. For initial disclosure and collected originals, persist the
-operation before claiming,
-include the accepted delivery's `handoff` UUID and verify the demand still needs
+operation before claiming, include the accepted delivery's `handoff` UUID and verify the demand still needs
 this reading. Send the order once to `POST /processing/grants`. The grant covers
 only the original and one result with that reading and rule. If the demand
 is withdrawn, submit the same order to `POST /processing/withdrawals`.

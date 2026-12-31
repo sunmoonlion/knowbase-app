@@ -422,108 +422,51 @@
       "type": "object"
     },
     "CollectedOriginalRead": {
+      "additionalProperties": false,
       "properties": {
         "created": {
           "title": "Created",
           "type": "boolean"
         },
         "item_ref": {
+          "maxLength": 160,
+          "minLength": 1,
           "title": "Item Ref",
           "type": "string"
         },
         "material_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^\\S+$",
           "title": "Material Id",
           "type": "string"
         },
-        "readings": {
-          "items": {
-            "enum": [
-              "text",
-              "pages",
-              "table",
-              "index",
-              "parse"
-            ],
-            "type": "string"
-          },
-          "title": "Readings",
-          "type": "array"
-        },
-        "renditions": {
-          "items": {
-            "$ref": "#/$defs/CollectedRenditionRead"
-          },
-          "title": "Renditions",
-          "type": "array"
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
         },
         "subject": {
+          "maxLength": 255,
+          "minLength": 1,
           "title": "Subject",
           "type": "string"
         },
         "version_no": {
+          "minimum": 1,
           "title": "Version No",
           "type": "integer"
         }
       },
       "required": [
-        "subject",
-        "item_ref",
         "material_id",
         "version_no",
+        "sha256",
         "created",
-        "readings",
-        "renditions"
+        "subject",
+        "item_ref"
       ],
       "title": "CollectedOriginalRead",
-      "type": "object"
-    },
-    "CollectedRenditionRead": {
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "enum": [
-            "text",
-            "pages",
-            "table",
-            "index",
-            "parse"
-          ],
-          "title": "Kind",
-          "type": "string"
-        },
-        "processor": {
-          "title": "Processor",
-          "type": "string"
-        },
-        "processor_version": {
-          "title": "Processor Version",
-          "type": "string"
-        },
-        "rendition_no": {
-          "minimum": 1,
-          "title": "Rendition No",
-          "type": "integer"
-        },
-        "sha256": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Sha256"
-        }
-      },
-      "required": [
-        "kind",
-        "rendition_no",
-        "sha256",
-        "processor",
-        "processor_version"
-      ],
-      "title": "CollectedRenditionRead",
       "type": "object"
     },
     "ColumnCheckIn": {
@@ -3105,6 +3048,111 @@
       "title": "GrantedFormatRead",
       "type": "object"
     },
+    "HandoffItem": {
+      "additionalProperties": false,
+      "description": "A single beneficiary and demand line of an accepted original.",
+      "properties": {
+        "facts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FactKeyModel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "handoff": {
+          "format": "uuid",
+          "title": "Handoff",
+          "type": "string"
+        },
+        "item_ref": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Item Ref",
+          "type": "string"
+        },
+        "kinds": {
+          "items": {
+            "enum": [
+              "text",
+              "pages",
+              "table"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Kinds",
+          "type": "array"
+        },
+        "material_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Material Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "version_no": {
+          "minimum": 1,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "handoff",
+        "subject",
+        "item_ref",
+        "material_id",
+        "version_no",
+        "sha256",
+        "kinds"
+      ],
+      "title": "HandoffItem",
+      "type": "object"
+    },
+    "HandoffResult": {
+      "additionalProperties": false,
+      "properties": {
+        "readings": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ReadingResult"
+          },
+          "propertyNames": {
+            "enum": [
+              "text",
+              "pages",
+              "table"
+            ]
+          },
+          "title": "Readings",
+          "type": "object"
+        },
+        "request": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "readings"
+      ],
+      "title": "HandoffResult",
+      "type": "object"
+    },
     "HistoryEntryRead": {
       "properties": {
         "after": {
@@ -4880,21 +4928,27 @@
       "type": "object"
     },
     "PublicOriginalRead": {
-      "description": "knowfeed 交来的公开原件存下的那一份：资料、交来的那一版。",
+      "additionalProperties": false,
+      "description": "The exact original accepted by KnowBase. It attests to no readings.",
       "properties": {
         "created": {
           "title": "Created",
           "type": "boolean"
         },
         "material_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^\\S+$",
           "title": "Material Id",
           "type": "string"
         },
         "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
           "title": "Sha256",
           "type": "string"
         },
         "version_no": {
+          "minimum": 1,
           "title": "Version No",
           "type": "integer"
         }
@@ -5560,6 +5614,108 @@
       "title": "ReadingReference",
       "type": "object"
     },
+    "ReadingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "missing": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "evidence",
+                "balance",
+                "mapping",
+                "fields"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "rendition_no": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rendition No"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "state": {
+          "enum": [
+            "missing",
+            "checking",
+            "ready",
+            "review",
+            "failed",
+            "withdrawn",
+            "unsupported"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "ReadingResult",
+      "type": "object"
+    },
     "ReferenceIn": {
       "additionalProperties": false,
       "properties": {
@@ -5610,8 +5766,11 @@
       "type": "object"
     },
     "ReferencesRead": {
+      "additionalProperties": false,
       "properties": {
         "recorded": {
+          "maximum": 500,
+          "minimum": 1,
           "title": "Recorded",
           "type": "integer"
         }

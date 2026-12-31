@@ -1,4 +1,332 @@
 {
+  "CollectedOriginalRead": {
+    "additionalProperties": false,
+    "properties": {
+      "created": {
+        "title": "Created",
+        "type": "boolean"
+      },
+      "item_ref": {
+        "maxLength": 160,
+        "minLength": 1,
+        "title": "Item Ref",
+        "type": "string"
+      },
+      "material_id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Material Id",
+        "type": "string"
+      },
+      "sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      },
+      "subject": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Subject",
+        "type": "string"
+      },
+      "version_no": {
+        "minimum": 1,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "material_id",
+      "version_no",
+      "sha256",
+      "created",
+      "subject",
+      "item_ref"
+    ],
+    "title": "CollectedOriginalRead",
+    "type": "object"
+  },
+  "HandoffItem": {
+    "$defs": {
+      "FactKeyModel": {
+        "additionalProperties": false,
+        "description": "「要哪些数」展开出的一条：这家公司这一期这几个科目、这个口径（SDD 0051）。",
+        "properties": {
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Codes",
+            "type": "array"
+          },
+          "consolidation": {
+            "default": "consolidated",
+            "enum": [
+              "consolidated",
+              "parent"
+            ],
+            "title": "Consolidation",
+            "type": "string"
+          },
+          "disclosure": {
+            "default": "first",
+            "enum": [
+              "first",
+              "latest"
+            ],
+            "title": "Disclosure",
+            "type": "string"
+          },
+          "duration": {
+            "default": "year",
+            "enum": [
+              "year",
+              "half",
+              "quarter",
+              "ytd",
+              "instant"
+            ],
+            "title": "Duration",
+            "type": "string"
+          },
+          "kind": {
+            "const": "facts",
+            "title": "Kind",
+            "type": "string"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "subject",
+          "period_end",
+          "codes"
+        ],
+        "title": "FactKeyModel",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "A single beneficiary and demand line of an accepted original.",
+    "properties": {
+      "facts": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FactKeyModel"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "handoff": {
+        "format": "uuid",
+        "title": "Handoff",
+        "type": "string"
+      },
+      "item_ref": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Item Ref",
+        "type": "string"
+      },
+      "kinds": {
+        "items": {
+          "enum": [
+            "text",
+            "pages",
+            "table"
+          ],
+          "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "title": "Kinds",
+        "type": "array"
+      },
+      "material_id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Material Id",
+        "type": "string"
+      },
+      "sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      },
+      "subject": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Subject",
+        "type": "string"
+      },
+      "version_no": {
+        "minimum": 1,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "handoff",
+      "subject",
+      "item_ref",
+      "material_id",
+      "version_no",
+      "sha256",
+      "kinds"
+    ],
+    "title": "HandoffItem",
+    "type": "object"
+  },
+  "HandoffResult": {
+    "$defs": {
+      "ReadingResult": {
+        "additionalProperties": false,
+        "properties": {
+          "missing": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operation"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "evidence",
+                  "balance",
+                  "mapping",
+                  "fields"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          },
+          "rendition_no": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rendition No"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rule"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sha256"
+          },
+          "state": {
+            "enum": [
+              "missing",
+              "checking",
+              "ready",
+              "review",
+              "failed",
+              "withdrawn",
+              "unsupported"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "ReadingResult",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "readings": {
+        "additionalProperties": {
+          "$ref": "#/$defs/ReadingResult"
+        },
+        "propertyNames": {
+          "enum": [
+            "text",
+            "pages",
+            "table"
+          ]
+        },
+        "title": "Readings",
+        "type": "object"
+      },
+      "request": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Request",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request",
+      "readings"
+    ],
+    "title": "HandoffResult",
+    "type": "object"
+  },
   "ProcessingOrder": {
     "additionalProperties": false,
     "properties": {
@@ -139,6 +467,57 @@
       "status"
     ],
     "title": "ProcessingProgress",
+    "type": "object"
+  },
+  "PublicOriginalRead": {
+    "additionalProperties": false,
+    "description": "The exact original accepted by KnowBase. It attests to no readings.",
+    "properties": {
+      "created": {
+        "title": "Created",
+        "type": "boolean"
+      },
+      "material_id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Material Id",
+        "type": "string"
+      },
+      "sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      },
+      "version_no": {
+        "minimum": 1,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "material_id",
+      "version_no",
+      "sha256",
+      "created"
+    ],
+    "title": "PublicOriginalRead",
+    "type": "object"
+  },
+  "ReferencesRead": {
+    "additionalProperties": false,
+    "properties": {
+      "recorded": {
+        "maximum": 500,
+        "minimum": 1,
+        "title": "Recorded",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "recorded"
+    ],
+    "title": "ReferencesRead",
     "type": "object"
   }
 }
