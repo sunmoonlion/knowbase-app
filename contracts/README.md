@@ -215,6 +215,23 @@ draft invalidates prior trial evidence for release. On a lost reply the original
 operator uses `GET /receipts/{operation}` and keeps the same operation ID.
 Recheck the source and the current revision before another decision.
 
+After a successful trial including the historic row, the console calls
+`GET /impact/{draft}?offset=0`. Each page contains up to 20 accessible
+disclosure versions, their original and table digests and covered periods.
+The scope digest covers the complete list, including other pages and
+comparative columns. The reviewer calls `POST /reviews` with the operation ID,
+draft, version, base rule, draft digest, trial ID, scope digest, decision
+(`accept`) and reason. A return or approval records a single decision for
+that trial and scope. Neither changes facts or initiates processing.
+Changed evidence requires a fresh preview. The same receipt lookup applies.
+
+KnowBase uses the dedicated `knowservice:standard-conflict` service
+identity to check the current operator against actual draft and trial
+contributors. The two APIs share the definition generated from
+`sunmoonun/scripts/roles/standard_check.py.in`. An unavailable, missing or
+stale relationship cannot authorize the operation. The browser receives
+eligibility and the decision without staff identifiers.
+
 ## Data request (`data-request/v1`, SDD 0043 section 3.1)
 
 - Schema: `data-request/v1/data-request.schema.json`, generated from
