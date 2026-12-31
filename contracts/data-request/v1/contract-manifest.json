@@ -10,8 +10,8 @@
   "vocab_version": 2,
   "chart_version": 2,
   "files": {
-    "data-request.schema.json": "ae105fbe676779cc7d8dd31bbc92f4f48bce1da8ab3e53e07a98ce811d1295de",
-    "vocabulary.json": "caf23d06f06ab34eb35a0292e2abf0f2ad977a35f71023828bd391b9db1349ca",
+    "data-request.schema.json": "4d7afb9eaead469c48bb25b24191762d3e52fc7a4c3039a542c68c1ad2f99827",
+    "vocabulary.json": "490eaad4f630855719df0d201cadecf4b82bcc8e429fcdf10ac8678b5eddedd5",
     "chart-of-accounts.json": "edfddeaa05ca6f73504a97bdc3acc0f10bf2684c7eab2f996bea0a7f94624156"
   },
   "compatibility": {

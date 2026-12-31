@@ -1030,6 +1030,75 @@
       "title": "ConvertIn",
       "type": "object"
     },
+    "Correspondence": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "catalog": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Catalog",
+          "type": "string"
+        },
+        "external_code": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Code"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "original",
+            "exact",
+            "partial",
+            "broader"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "catalog",
+        "revision",
+        "name",
+        "basis",
+        "scope"
+      ],
+      "title": "Correspondence",
+      "type": "object"
+    },
     "DataRequest": {
       "additionalProperties": false,
       "description": "一样数据：主体（证券代码、机构编号；空是不限主体）、类型（细类，或只写大类）、\n期间规则、版本形态、格式、份数、是不是必需、要的读法、来源限制、多候选时的优先\n策略、表格类的表与列；事项与行业写了就是缩小范围；名字、说明（为什么要）、口径\n只展示。",
@@ -1046,6 +1115,20 @@
           ],
           "default": null,
           "title": "Caliber"
+        },
+        "classification_revision": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Classification Revision"
         },
         "description": {
           "default": "",
@@ -1139,37 +1222,7 @@
         "industry": {
           "anyOf": [
             {
-              "enum": [
-                "石油石化",
-                "煤炭",
-                "有色金属",
-                "电力及公用事业",
-                "钢铁",
-                "基础化工",
-                "建筑",
-                "建材",
-                "轻工制造",
-                "机械",
-                "电力设备",
-                "国防军工",
-                "汽车",
-                "商贸零售",
-                "消费者服务",
-                "家电",
-                "纺织服装",
-                "医药",
-                "食品饮料",
-                "农林牧渔",
-                "银行",
-                "非银行金融",
-                "房地产",
-                "交通运输",
-                "电子元器件",
-                "通信",
-                "计算机",
-                "传媒",
-                "综合"
-              ],
+              "pattern": "^ind_[a-z0-9]{4,12}$",
               "type": "string"
             },
             {
@@ -1359,6 +1412,43 @@
       "title": "DataTable",
       "type": "object"
     },
+    "Definition": {
+      "additionalProperties": false,
+      "properties": {
+        "industries": {
+          "items": {
+            "$ref": "#/$defs/Industry"
+          },
+          "minItems": 1,
+          "title": "Industries",
+          "type": "array"
+        },
+        "program": {
+          "maximum": 1,
+          "minimum": 1,
+          "title": "Program",
+          "type": "integer"
+        },
+        "specialties": {
+          "items": {
+            "$ref": "#/$defs/Specialty"
+          },
+          "title": "Specialties",
+          "type": "array"
+        },
+        "term": {
+          "$ref": "#/$defs/Term"
+        }
+      },
+      "required": [
+        "program",
+        "term",
+        "industries",
+        "specialties"
+      ],
+      "title": "Definition",
+      "type": "object"
+    },
     "Delivery": {
       "additionalProperties": false,
       "properties": {
@@ -1497,6 +1587,19 @@
           "title": "Attributes",
           "type": "object"
         },
+        "classification_revision": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Classification Revision"
+        },
         "confirm": {
           "default": false,
           "title": "Confirm",
@@ -1599,6 +1702,20 @@
           "default": null,
           "title": "Period Start"
         },
+        "service_industries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Service Industries",
+          "type": "array"
+        },
+        "specialties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Specialties",
+          "type": "array"
+        },
         "subject": {
           "anyOf": [
             {
@@ -1628,6 +1745,19 @@
       "additionalProperties": false,
       "description": "一条描述（SDD 0049）：类型可以是细类或大类；定期报告的期间是报告期，其余类型\n是披露时间窗；版本形态进键，事项与行业只缩小范围。",
       "properties": {
+        "classification_revision": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Classification Revision"
+        },
         "doc_type": {
           "maxLength": 32,
           "minLength": 1,
@@ -1647,37 +1777,7 @@
         "industry": {
           "anyOf": [
             {
-              "enum": [
-                "石油石化",
-                "煤炭",
-                "有色金属",
-                "电力及公用事业",
-                "钢铁",
-                "基础化工",
-                "建筑",
-                "建材",
-                "轻工制造",
-                "机械",
-                "电力设备",
-                "国防军工",
-                "汽车",
-                "商贸零售",
-                "消费者服务",
-                "家电",
-                "纺织服装",
-                "医药",
-                "食品饮料",
-                "农林牧渔",
-                "银行",
-                "非银行金融",
-                "房地产",
-                "交通运输",
-                "电子元器件",
-                "通信",
-                "计算机",
-                "传媒",
-                "综合"
-              ],
+              "maxLength": 16,
               "type": "string"
             },
             {
@@ -1773,6 +1873,17 @@
           "additionalProperties": true,
           "title": "Attributes",
           "type": "object"
+        },
+        "classification_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Classification Revision"
         },
         "data_format": {
           "anyOf": [
@@ -1877,6 +1988,20 @@
           "title": "Resolvable",
           "type": "boolean"
         },
+        "service_industries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Service Industries",
+          "type": "array"
+        },
+        "specialties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Specialties",
+          "type": "array"
+        },
         "status": {
           "enum": [
             "unconfirmed",
@@ -1916,6 +2041,9 @@
         "period_end",
         "disclosed_on",
         "data_format",
+        "classification_revision",
+        "service_industries",
+        "specialties",
         "status",
         "vocab_version",
         "resolvable"
@@ -2976,6 +3104,103 @@
         "version_no"
       ],
       "title": "HoldingRead",
+      "type": "object"
+    },
+    "Industry": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "boundary": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Boundary",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^ind_[a-z0-9]{4,12}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "mappings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Correspondence"
+          },
+          "title": "Mappings",
+          "type": "array"
+        },
+        "meaning": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Meaning",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^ind_[a-z0-9]{4,12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        }
+      },
+      "required": [
+        "label",
+        "meaning",
+        "boundary",
+        "code"
+      ],
+      "title": "Industry",
+      "type": "object"
+    },
+    "IndustryOption": {
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "active",
+        "parent"
+      ],
+      "title": "IndustryOption",
       "type": "object"
     },
     "JsonValue": {},
@@ -4242,6 +4467,82 @@
       "title": "ProcessingGrantIn",
       "type": "object"
     },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applied"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "indexed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Indexed"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "enum": [
+                "unsupported_program",
+                "invalid_definition",
+                "revision_conflict",
+                "index_pending",
+                "dependency_missing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Issue"
+        },
+        "revision": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "sequence": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision",
+        "digest",
+        "sequence",
+        "applied",
+        "indexed",
+        "issue"
+      ],
+      "title": "Progress",
+      "type": "object"
+    },
     "PublicCard": {
       "properties": {
         "channel": {
@@ -5002,6 +5303,82 @@
         "ready_at"
       ],
       "title": "RenditionRead",
+      "type": "object"
+    },
+    "Report": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applied"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "indexed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Indexed"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "enum": [
+                "unsupported_program",
+                "invalid_definition",
+                "revision_conflict",
+                "index_pending",
+                "dependency_missing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Issue"
+        },
+        "revision": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision",
+        "digest",
+        "sequence",
+        "applied",
+        "indexed",
+        "issue"
+      ],
+      "title": "Report",
       "type": "object"
     },
     "ResolutionRead": {
@@ -5929,6 +6306,95 @@
       "title": "ShelfEntryRead",
       "type": "object"
     },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applied"
+        },
+        "definition": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "indexed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Indexed"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "enum": [
+                "unsupported_program",
+                "invalid_definition",
+                "revision_conflict",
+                "index_pending",
+                "dependency_missing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Issue"
+        },
+        "revision": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "sequence": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision",
+        "digest",
+        "sequence",
+        "applied",
+        "indexed",
+        "issue",
+        "definition"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
     "SourceQuery": {
       "additionalProperties": false,
       "description": "Confirmed query against a registered supplier; credentials never travel here.",
@@ -5977,6 +6443,106 @@
         "arguments"
       ],
       "title": "SourceQuery",
+      "type": "object"
+    },
+    "Specialty": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "boundary": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Boundary",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^spc_[a-z0-9]{4,12}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "industry": {
+          "pattern": "^ind_[a-z0-9]{4,12}$",
+          "title": "Industry",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "meaning": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Meaning",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^spc_[a-z0-9]{4,12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        }
+      },
+      "required": [
+        "label",
+        "meaning",
+        "boundary",
+        "code",
+        "industry"
+      ],
+      "title": "Specialty",
+      "type": "object"
+    },
+    "SpecialtyOption": {
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "industry": {
+          "title": "Industry",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "active",
+        "parent",
+        "industry"
+      ],
+      "title": "SpecialtyOption",
       "type": "object"
     },
     "StandardFactIn": {
@@ -6286,6 +6852,42 @@
       "title": "TaskParamsIn",
       "type": "object"
     },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "revision",
+        "code",
+        "digest"
+      ],
+      "title": "Term",
+      "type": "object"
+    },
     "UseRead": {
       "properties": {
         "created_at": {
@@ -6371,6 +6973,10 @@
     "VocabularyRead": {
       "description": "整份词表（SDD 0049）：类型的大类与细类，各封闭维度的取值清单，开放维度的格式。",
       "properties": {
+        "classification_revision": {
+          "title": "Classification Revision",
+          "type": "integer"
+        },
         "collectable": {
           "additionalProperties": {
             "items": {
@@ -6417,7 +7023,7 @@
         },
         "industries": {
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/IndustryOption"
           },
           "title": "Industries",
           "type": "array"
@@ -6444,6 +7050,13 @@
           "title": "Research",
           "type": "object"
         },
+        "specialties": {
+          "items": {
+            "$ref": "#/$defs/SpecialtyOption"
+          },
+          "title": "Specialties",
+          "type": "array"
+        },
         "subject_kinds": {
           "items": {
             "type": "string"
@@ -6469,7 +7082,9 @@
         "doc_types",
         "editions",
         "topics",
+        "classification_revision",
         "industries",
+        "specialties",
         "languages",
         "research",
         "formats",

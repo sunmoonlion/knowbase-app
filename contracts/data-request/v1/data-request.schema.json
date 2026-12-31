@@ -17,6 +17,20 @@
           "default": null,
           "title": "Caliber"
         },
+        "classification_revision": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Classification Revision"
+        },
         "description": {
           "default": "",
           "maxLength": 500,
@@ -109,37 +123,7 @@
         "industry": {
           "anyOf": [
             {
-              "enum": [
-                "石油石化",
-                "煤炭",
-                "有色金属",
-                "电力及公用事业",
-                "钢铁",
-                "基础化工",
-                "建筑",
-                "建材",
-                "轻工制造",
-                "机械",
-                "电力设备",
-                "国防军工",
-                "汽车",
-                "商贸零售",
-                "消费者服务",
-                "家电",
-                "纺织服装",
-                "医药",
-                "食品饮料",
-                "农林牧渔",
-                "银行",
-                "非银行金融",
-                "房地产",
-                "交通运输",
-                "电子元器件",
-                "通信",
-                "计算机",
-                "传媒",
-                "综合"
-              ],
+              "pattern": "^ind_[a-z0-9]{4,12}$",
               "type": "string"
             },
             {
