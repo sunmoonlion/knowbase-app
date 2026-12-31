@@ -2687,41 +2687,6 @@
       "title": "FactRowRead",
       "type": "object"
     },
-    "FactsIn": {
-      "additionalProperties": false,
-      "description": "knowfeed 写回抽好的表（一批）。",
-      "properties": {
-        "processor_version": {
-          "maxLength": 40,
-          "minLength": 1,
-          "title": "Processor Version",
-          "type": "string"
-        },
-        "raw": {
-          "items": {
-            "$ref": "#/$defs/RawFactIn"
-          },
-          "maxItems": 20000,
-          "minItems": 1,
-          "title": "Raw",
-          "type": "array"
-        },
-        "standard": {
-          "items": {
-            "$ref": "#/$defs/StandardFactIn"
-          },
-          "maxItems": 20000,
-          "title": "Standard",
-          "type": "array"
-        }
-      },
-      "required": [
-        "processor_version",
-        "raw"
-      ],
-      "title": "FactsIn",
-      "type": "object"
-    },
     "FavoriteDecision": {
       "additionalProperties": false,
       "properties": {
@@ -5242,6 +5207,28 @@
           "title": "Label",
           "type": "string"
         },
+        "label_parts": {
+          "default": [],
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 3,
+          "title": "Label Parts",
+          "type": "array"
+        },
         "page": {
           "anyOf": [
             {
@@ -5313,13 +5300,26 @@
           "title": "Unit",
           "type": "string"
         },
+        "unit_source": {
+          "default": "row",
+          "enum": [
+            "row",
+            "statement_page",
+            "above_title",
+            "declared_elsewhere",
+            "missing",
+            "conflict"
+          ],
+          "title": "Unit Source",
+          "type": "string"
+        },
         "value": {
           "anyOf": [
             {
               "type": "number"
             },
             {
-              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,24}|(?=[\\d.]{1,31}0*$)\\d{0,24}\\.\\d{0,6}0*$)",
               "type": "string"
             },
             {
@@ -6746,6 +6746,41 @@
       "title": "SourceQuery",
       "type": "object"
     },
+    "SourceRowsIn": {
+      "additionalProperties": false,
+      "description": "KnowFeed 逐行交原始证据及抽取诊断。目标科目和换算结果由 KnowBase 判定。",
+      "properties": {
+        "problems": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Problems",
+          "type": "array"
+        },
+        "processor_version": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Processor Version",
+          "type": "string"
+        },
+        "raw": {
+          "items": {
+            "$ref": "#/$defs/RawFactIn"
+          },
+          "maxItems": 20000,
+          "minItems": 1,
+          "title": "Raw",
+          "type": "array"
+        }
+      },
+      "required": [
+        "processor_version",
+        "raw"
+      ],
+      "title": "SourceRowsIn",
+      "type": "object"
+    },
     "Specialty": {
       "additionalProperties": false,
       "properties": {
@@ -6844,100 +6879,6 @@
         "industry"
       ],
       "title": "SpecialtyOption",
-      "type": "object"
-    },
-    "StandardFactIn": {
-      "additionalProperties": false,
-      "description": "标准化层的一行：科目编码、换算到元的数、由原样层哪几行得来、对照规则。",
-      "properties": {
-        "code": {
-          "maxLength": 64,
-          "minLength": 1,
-          "title": "Code",
-          "type": "string"
-        },
-        "consolidation": {
-          "enum": [
-            "consolidated",
-            "parent"
-          ],
-          "title": "Consolidation",
-          "type": "string"
-        },
-        "currency": {
-          "default": "CNY",
-          "maxLength": 3,
-          "minLength": 3,
-          "title": "Currency",
-          "type": "string"
-        },
-        "derived_from": {
-          "items": {
-            "type": "integer"
-          },
-          "maxItems": 50,
-          "minItems": 1,
-          "title": "Derived From",
-          "type": "array"
-        },
-        "duration": {
-          "enum": [
-            "year",
-            "half",
-            "quarter",
-            "ytd",
-            "instant"
-          ],
-          "title": "Duration",
-          "type": "string"
-        },
-        "page": {
-          "anyOf": [
-            {
-              "minimum": 1,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Page"
-        },
-        "period_end": {
-          "format": "date",
-          "title": "Period End",
-          "type": "string"
-        },
-        "rule": {
-          "maxLength": 80,
-          "minLength": 1,
-          "title": "Rule",
-          "type": "string"
-        },
-        "value": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-              "type": "string"
-            }
-          ],
-          "title": "Value"
-        }
-      },
-      "required": [
-        "code",
-        "value",
-        "period_end",
-        "duration",
-        "consolidation",
-        "derived_from",
-        "rule"
-      ],
-      "title": "StandardFactIn",
       "type": "object"
     },
     "SubscriptionRead": {

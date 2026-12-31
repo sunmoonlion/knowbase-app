@@ -141,14 +141,22 @@ review. Retry a recorded failure only with a fresh authorization and operation.
 Run `python -m scripts.export_original_evidence --write` from the backend app
 to update the schema, KnowFeed model and lock together.
 
-Readings written back by knowfeed are stored in knowbase's PostgreSQL (SDD 0043
-section 5): `POST /processing/grants/{grant}/renditions/text` takes UTF-8 text as
-the body, with optional `title` and `published_on` query parameters (one row per
-reading version); `.../renditions/pages` takes `[{"page": 1, "text": "..."}]`
-(pages from 1, no duplicates, empty text for a page without text; one row per
-page). A table reading is written as fact rows (`.../facts`); `.../renditions/table`
-only records a failure (`failed_reason`). A reading version's `sha256` is computed
-over the canonical content (sorted keys, compact JSON), not over the request body.
+KnowFeed uses the claimed grant to post UTF-8 to
+`/processing/grants/{grant}/renditions/text` with optional `title` and
+`published_on`, or page-numbered rows to `.../renditions/pages`. Keep an
+empty text for a page without words. Page numbers start at one and are unique.
+Use `.../renditions/table` with `failed_reason` only for an extraction failure.
+
+For table results, KnowFeed posts `SourceRowsIn` to `.../facts`. Send the
+authorized `processor_version`, `raw` evidence and extraction `problems`.
+Each printed amount retains the statement, row, page, unit, currency, period
+and scope. Wrapped labels carry the page, row and printed fragment of each part.
+KnowBase validates the source, applies its approved mapping once, records missing
+evidence and runs the applicable checks. Caller-supplied standard rows are
+rejected, including an empty list. A ready table can have missing standard
+values. Check each requested field. A duplicate delivery must match the original
+source digest even after a rule change. Check an uncertain write by operation.
+The rendition hash covers the canonical raw and derived values and their lineage.
 Reading a pinned rendition by grant returns the text, or the pages in the same JSON
 shape.
 
