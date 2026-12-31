@@ -218,8 +218,9 @@ Recheck the source and the current revision before another decision.
 After a successful trial including the historic row, the console calls
 `GET /impact/{draft}?offset=0`. Each page contains up to 20 accessible
 disclosure versions, their original and table digests and covered periods.
-The scope digest covers the complete list, including other pages and
-comparative columns. The reviewer calls `POST /reviews` with the operation ID,
+The scope digest covers the complete list, including other pages,
+comparative columns and each table’s ordered source rows. The reviewer calls
+`POST /reviews` with the operation ID,
 draft, version, base rule, draft digest, trial ID, scope digest, decision
 (`accept`) and reason. A return or approval records a single decision for
 that trial and scope. Neither changes facts or initiates processing.
@@ -231,6 +232,23 @@ contributors. The two APIs share the definition generated from
 `sunmoonun/scripts/roles/standard_check.py.in`. An unavailable, missing or
 stale relationship cannot authorize the operation. The browser receives
 eligibility and the decision without staff identifiers.
+
+The publication operator submits `POST /releases` with the six reviewed
+references (draft, version, base, digest, trial and scope), the accepted
+review ID, a reason and a new operation ID. The rule and its batch are
+recorded together. New public disclosures use the published rules. Existing
+tables keep their approved result until their own checks pass. The worker
+reuses the exact stored source rows and requests no processing grant.
+
+The same console uses `GET /releases` and `GET /releases/{publication}` to
+inspect batches and individual attempts. `POST /controls` requires the
+publication, its last observed decision ID in `expected`, an operation ID,
+action and reason. Pause and resume apply to unsent items. A retry requires
+a confirmed failed attempt in `failure`. For rollback the operator checks
+`GET /releases/{publication}/rollback` page by page and submits that preview’s
+`scope`. A new publication or a change in eligible results invalidates it.
+Only verified, applicable earlier results can be restored. The original
+operator retrieves any lost decision with `GET /receipts/{operation}`.
 
 ## Data request (`data-request/v1`, SDD 0043 section 3.1)
 
