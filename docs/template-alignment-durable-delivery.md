@@ -93,7 +93,7 @@ Knowledge 最终本地检查点 `ffc88f94d2dcfec728eef43a668f8c8756453e84`，只
 | 类别 | 路径组与结论 |
 | --- | --- |
 | 领域扩展 | knowledge/retrieval DTO、service、ORM、schema、routes、RAGFlow client、服务身份与对应测试；Admin 摄取页、面板、导航、翻译保留。共享认证、日志、审计、HTTP 错误载体不另建一套。GatewayTimeoutError 是现有 504 Provider 错误子类。 |
-| 领域扩展 | `ragflow_delivery.py` 和 `provider_receipts` CLI 是外部副作用意图/回执账；不替代 KnowledgeDocument/Version 主档，不把 RAGFlow 当原文真源。handler、worker 注册与不变量测试通过公共扩展点接入。 |
+| 领域扩展 | 正文索引以核准读法为来源。外部回执、异步查询和按单领办见[索引投递](../knowbase-backend/docs/durable-delivery-luna.md)。 |
 | 领域扩展 | Knowledge 自有 6 条线性迁移，最新 `20260911_0006` 调公共 DDL；不拼接模板的 revision 链，保留历史 UUID 默认迁移。 |
 | 配置 | bootstrap 名称、CLAUDE 领域说明、config/env、身份/scope/cookie 测试、数据库/对象存储/检索配置及文档。Provider/源 artifact 权限仍按关系隔离；不复制线上凭据。 |
 | 配置 | jsonschema/uv.lock 服务契约测试依赖；pyright 现有重复 app/tasks 范围；前端 server-schema 的全 App 枚举必须保留，不能机械替换成重复 knowbase。 |

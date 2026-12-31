@@ -1,45 +1,10 @@
 # Knowledge Provider Contracts
 
-This directory is the only editable source of truth for Knowledge ingestion and
-retrieval provider contracts. Generated fixtures and downstream client models
-must not be edited as substitute schemas.
+原件与读法分别由 `user-data/v2` 和 `reading-orders/v1` 约束。KnowBase 在本人有权使用的正文读法获准后，按读法版本分别建立网页和证据索引。调用方无权提交任意存储引用建索引。
 
-## Artifact ingestion
+## 原文检索
 
-- Current compatible major: `artifact/v1`
-- Request schema: `artifact/v1/knowfeed-knowbase-artifact.schema.json`
-- Release manifest and digest: `artifact/v1/contract-manifest.json`
-- Producer: Knowfeed App
-- Provider/consumer: Knowledge App
-
-The v1 contract accepts exactly one immutable, versioned `s3://` object. The
-provider resolves it with its own read-only identity and verifies storage
-version, size, media type and SHA-256 before any RAGFlow upload. Database IDs are
-lineage only; the provider never calls back into the Info database to resolve an
-artifact.
-
-Breaking changes require a new major directory and a dual-version migration
-window. CI publishes the schema together with its SHA-256 digest.
-
-## Retrieval and citation
-
-- Current compatible major: `retrieval/v1`
-- Request schema: `retrieval/v1/knowledge-retrieval-request.schema.json`
-- Provider response schema: `retrieval/v1/knowledge-retrieval-response.schema.json`
-- Browser-safe citation schema: `retrieval/v1/citation.schema.json`
-- Release manifest and digests: `retrieval/v1/contract-manifest.json`
-- Provider: Knowledge App
-- Service consumer: Research App
-
-Clients submit stable `dataset_key` values only. RAGFlow dataset, document and
-chunk identifiers are private provider bindings and are never domain identity.
-Every Evidence item is traceable through a stable Knowledge document/version
-to an Info document/version. Browsers receive only the citation projection,
-including an authorized same-origin source path instead of a raw provider URL.
-
-Breaking changes require a new major directory. Additive optional response
-fields remain compatible, but consumers must pin the manifest digests and run
-consumer-driven contract tests before accepting a provider release.
+阅读页只查本人打开的版本。会话与专家通过工作台的 `search_evidence` 请求本次范围内的原文证据，查询定义和版本由 `knowbase-backend/app/scripts/export_query_bindings.py` 导出。业务接口不接收搜索引擎的数据集编号或外部文档编号。读法授权和证据位置按原资料版本复核。
 
 ## User data v4 (`user-data/v2`, SDD 0043)
 
