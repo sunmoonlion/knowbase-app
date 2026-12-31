@@ -91,7 +91,7 @@ selected app. It does not change earlier versions or grant runtime access.
 
 | Caller | Authorization | What |
 | --- | --- | --- |
-| The user, via an app backend | user token | materials, versions, descriptions, licences, shelf, uses (`app:*`, `market`, `expert:*`), platform consents (items may be empty: an account-level consent to the process), subscriptions (knowfeed only), processing consent, run grants (delegation, session, incubation), conversion of outputs, reads log, renditions, lookup, resolutions, confirmations, preferences (read only) |
+| The user, via an app backend | user token | materials, versions, descriptions, licences, shelf, uses (`app:*`, `market`, `expert:*`), platform consents (items may be empty: an account-level consent to the process), subscriptions (knowfeed only), run grants (delegation, session, incubation), conversion of outputs, reads log, renditions, lookup, resolutions, confirmations, preferences (read only) |
 | knowlab | `knowbase:user-data-grant-test` | test and platform run grants (a machine rerun grant may also carry the test set's public originals, the author's references and frozen bindings next to the `platform:knowlab:rerun:` items, and may carry none of the latter: `platform_use` names the process then, and the user's consent to that process must still be live; an operator grant carries platform items only), ending platform processes, reading whether a process's consent is still there (`GET /service/platform-processes/{kind}/{ref}?subject=`, read-only, `live` = how many items are still consented; 0 means the user withdrew it in knowbase) |
 | knowlab | `knowbase:user-data-directory` | pushing the expert directory, freezing bindings at delivery (each frozen item comes back with its pinned version's `sha256` and the licence at that moment, for the manifest v2 `bindings`; a version is frozen once: freezing it again returns what was frozen the first time, version, licence and digest alike; `preview: true` returns what would be frozen without writing, for the pre-check), checking the bindings before review (`/service/expert-bindings/check`, read-only; items may carry `basis_ref` = `expert:<id>@<version>` to also get the licence frozen with it as `frozen_license`); voiding a freeze that never reached knowmart (`POST /experts/{id}/versions/{v}/freeze/void`, refused with 409 `frozen_in_use` once anyone but the author was granted on it); raising a frozen licence when turning own use public (`POST /experts/{id}/versions/{v}/frozen/{material}/license` with `{author, license, attest: true}`: upward only, the current licence must reach the target, logged in the material's licence history) |
 | knowbench, knowlab | `knowbase:user-data-output` | writing the output zone |
@@ -114,6 +114,24 @@ subscription's scope (SDD 0043 section 10, 0045 section 2.1): a token acting for
 knowfeed reaches `GET /subscriptions` and `PUT`/`DELETE
 /subscriptions/{id}/revisions/{n}` only, and gets 403 `user_token_app_denied`
 everywhere else.
+
+For private uploads the KnowBase web client uses the owner's session at
+`/api/web/v1/library/materials/{material_id}/versions/{version_no}/processing`.
+GET lists each reading, rule and current result. POST accepts one free offer with
+its quote and a fresh operation UUID. DELETE on `/{operation}` withdraws that
+attempt. GET with `?operation=` retrieves the original receipt. The upload
+checkbox requests only applicable body and page text. Table extraction needs
+separate approval.
+
+KnowFeed consumes [reading-orders/v1](reading-orders/v1/orders.json) with
+`knowbase:user-data-supply`. Each row of `GET /processing/pending` is one
+operation. Send that row to `POST /processing/grants` once. The grant covers
+the original and one result for the specified reading and rule. If a response
+is lost, check `GET /processing/attempts/{operation}`. Keep unresolved and
+legacy attempts on hold. Only a recorded failure can lead to a user-approved
+retry. The three-field grant request remains valid for collected and
+disclosure originals. Run `python -m scripts.export_original_evidence --write`
+from the backend app to update the schema, KnowFeed model and lock together.
 
 Readings written back by knowfeed are stored in knowbase's PostgreSQL (SDD 0043
 section 5): `POST /processing/grants/{grant}/renditions/text` takes UTF-8 text as

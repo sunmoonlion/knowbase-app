@@ -1,0 +1,118 @@
+{
+  "ProcessingOrder": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "enum": [
+          "text",
+          "pages",
+          "table"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "material_id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Material Id",
+        "type": "string"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "owner": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Owner",
+        "type": "string"
+      },
+      "rule": {
+        "maxLength": 40,
+        "minLength": 1,
+        "title": "Rule",
+        "type": "string"
+      },
+      "version_no": {
+        "minimum": 1,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "owner",
+      "material_id",
+      "version_no",
+      "operation",
+      "kind",
+      "rule"
+    ],
+    "title": "ProcessingOrder",
+    "type": "object"
+  },
+  "ProcessingProgress": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "enum": [
+          "text",
+          "pages",
+          "table"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "material_id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Material Id",
+        "type": "string"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "owner": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Owner",
+        "type": "string"
+      },
+      "rule": {
+        "maxLength": 40,
+        "minLength": 1,
+        "title": "Rule",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "queued",
+          "unconfirmed",
+          "withdrawn",
+          "failed",
+          "ready"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "version_no": {
+        "minimum": 1,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "owner",
+      "material_id",
+      "version_no",
+      "operation",
+      "kind",
+      "rule",
+      "status"
+    ],
+    "title": "ProcessingProgress",
+    "type": "object"
+  }
+}
