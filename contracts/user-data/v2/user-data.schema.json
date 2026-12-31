@@ -2623,6 +2623,15 @@
           ],
           "title": "Period End"
         },
+        "reading_status": {
+          "enum": [
+            "current",
+            "corrected",
+            "unconfirmed"
+          ],
+          "title": "Reading Status",
+          "type": "string"
+        },
         "ref": {
           "default": "",
           "title": "Ref",
@@ -2682,7 +2691,8 @@
         "version_no",
         "rendition_no",
         "page",
-        "layer"
+        "layer",
+        "reading_status"
       ],
       "title": "FactRowRead",
       "type": "object"
@@ -5335,6 +5345,87 @@
         "unit"
       ],
       "title": "RawFactIn",
+      "type": "object"
+    },
+    "ReadingEdition": {
+      "description": "Selection is live metadata. It is separate from the write receipt.",
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "current": {
+          "title": "Current",
+          "type": "boolean"
+        },
+        "detail": {
+          "additionalProperties": true,
+          "title": "Detail",
+          "type": "object"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "processor": {
+          "title": "Processor",
+          "type": "string"
+        },
+        "processor_version": {
+          "title": "Processor Version",
+          "type": "string"
+        },
+        "ready_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ready At"
+        },
+        "rendition_no": {
+          "title": "Rendition No",
+          "type": "integer"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rendition_no",
+        "processor",
+        "processor_version",
+        "status",
+        "sha256",
+        "detail",
+        "created_at",
+        "ready_at",
+        "current"
+      ],
+      "title": "ReadingEdition",
       "type": "object"
     },
     "ReadingPin": {

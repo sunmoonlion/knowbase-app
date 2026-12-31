@@ -60,7 +60,7 @@ notes and grants no right to disclose data or execute a task.
 
 Collected-original delivery requires `readings` and `renditions` for every
 beneficiary and demand item. They describe the ready kinds for that specific
-copy and version, with the latest ready rendition number, digest and rule.
+copy and version, with the current approved edition number, digest and rule.
 KnowFeed processes only missing requested kinds. Each beneficiary gets a
 separate grant for each reading of their own copy.
 
@@ -160,12 +160,34 @@ The rendition hash covers the canonical raw and derived values and their lineage
 Reading a pinned rendition by grant returns the text, or the pages in the same JSON
 shape.
 
+The version's `GET .../renditions` returns `ReadingEdition` rows for the library
+and the owner API. Only an approved, ready edition marked `current` is the
+default for a given version and reading. A larger edition number conveys no
+approval. If selection is unresolved, no edition is the default. An explicit
+pin can still open an approved historical edition under a live grant. Fact
+references resolve the original rows under the same access checks, including
+the exact material version and any reading pin. Each fact and metric input
+includes `reading_status`. A `corrected` row has a different approved default.
+An `unconfirmed` row has no confirmed default. Both retain the cited value,
+edition and location. Selection never changes the
+`RenditionRead` returned for the original processing operation.
+
 KnowBench uses `GET /outputs/available` with the existing output-service identity and
 the original beneficiary, task ref, run ref and filename to check a previously
 released output. It returns the exact material ID, version and hash only while the
 output is live and the beneficiary still holds that version. `GET /outputs/lookup`
 returns the original write receipt for idempotent recovery. To use a released
 output as a method input the owner converts it to data and confirms its use.
+
+When the workbench queries facts, reads references or calculates a metric, the
+registered operations `query_facts`, `read_facts` and `query_metric` require
+revision 2. Their `/api/internal/v1/functions/{name}/2` responses carry
+`source.reading_status` on each value, including each metric input. Unsupported
+revisions are rejected before a library read. Use
+`python -m scripts.export_query_bindings --write` in the provider backend to
+refresh the workbench binding. The function center stores the immutable
+descriptor and digest. After an uncertain registration, reconcile by GET on
+that same name and revision and verify the digest before using it.
 
 Service scopes follow the cross-app `<target>:<relation>` convention. knowbase
 checks each relation per caller: `SERVICE_AUTH_<RELATION>_CALLERS` lists the
