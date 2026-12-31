@@ -2,6 +2,19 @@
   "ProcessingOrder": {
     "additionalProperties": false,
     "properties": {
+      "handoff": {
+        "anyOf": [
+          {
+            "format": "uuid",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Handoff"
+      },
       "kind": {
         "enum": [
           "text",
@@ -54,6 +67,19 @@
   "ProcessingProgress": {
     "additionalProperties": false,
     "properties": {
+      "handoff": {
+        "anyOf": [
+          {
+            "format": "uuid",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Handoff"
+      },
       "kind": {
         "enum": [
           "text",

@@ -427,11 +427,6 @@
           "title": "Created",
           "type": "boolean"
         },
-        "has_readings": {
-          "default": false,
-          "title": "Has Readings",
-          "type": "boolean"
-        },
         "item_ref": {
           "title": "Item Ref",
           "type": "string"
@@ -475,7 +470,9 @@
         "item_ref",
         "material_id",
         "version_no",
-        "created"
+        "created",
+        "readings",
+        "renditions"
       ],
       "title": "CollectedOriginalRead",
       "type": "object"
@@ -4130,29 +4127,6 @@
       "title": "OutputWritten",
       "type": "object"
     },
-    "PendingProcessingRead": {
-      "properties": {
-        "material_id": {
-          "title": "Material Id",
-          "type": "string"
-        },
-        "owner": {
-          "title": "Owner",
-          "type": "string"
-        },
-        "version_no": {
-          "title": "Version No",
-          "type": "integer"
-        }
-      },
-      "required": [
-        "owner",
-        "material_id",
-        "version_no"
-      ],
-      "title": "PendingProcessingRead",
-      "type": "object"
-    },
     "PeriodRule": {
       "additionalProperties": false,
       "description": "固定期间（start、end）；定期报告最近 N 个完整的报告期（latest + count，\n可加截至任务日期已披露）；其余类型最近 N 个月内披露的（recent + months），\n或不限期间（none）。定期报告的期间是报告期，其余类型的期间是披露时间窗\n（SDD 0049）。",
@@ -4652,19 +4626,52 @@
       "title": "PreferenceRead",
       "type": "object"
     },
-    "ProcessingGrantIn": {
+    "ProcessingOrder": {
       "additionalProperties": false,
       "properties": {
+        "handoff": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handoff"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "pages",
+            "table"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
         "material_id": {
           "maxLength": 64,
           "minLength": 1,
           "title": "Material Id",
           "type": "string"
         },
+        "operation": {
+          "format": "uuid",
+          "title": "Operation",
+          "type": "string"
+        },
         "owner": {
           "maxLength": 255,
           "minLength": 1,
           "title": "Owner",
+          "type": "string"
+        },
+        "rule": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Rule",
           "type": "string"
         },
         "version_no": {
@@ -4676,9 +4683,89 @@
       "required": [
         "owner",
         "material_id",
-        "version_no"
+        "version_no",
+        "operation",
+        "kind",
+        "rule"
       ],
-      "title": "ProcessingGrantIn",
+      "title": "ProcessingOrder",
+      "type": "object"
+    },
+    "ProcessingProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "handoff": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handoff"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "pages",
+            "table"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Material Id",
+          "type": "string"
+        },
+        "operation": {
+          "format": "uuid",
+          "title": "Operation",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "rule": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Rule",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "unconfirmed",
+            "withdrawn",
+            "failed",
+            "ready"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version_no": {
+          "minimum": 1,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner",
+        "material_id",
+        "version_no",
+        "operation",
+        "kind",
+        "rule",
+        "status"
+      ],
+      "title": "ProcessingProgress",
       "type": "object"
     },
     "Progress": {

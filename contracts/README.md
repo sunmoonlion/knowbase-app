@@ -58,13 +58,11 @@ reading, row and optional half-open Unicode range for one purpose. The reference
 expires after 15 minutes and can be withdrawn. Checking it returns no text or
 notes and grants no right to disclose data or execute a task.
 
-Collected-original delivery returns additive `readings` and `renditions` fields:
-only ready kinds and their latest ready rendition number, digest and processor version,
-scoped to each beneficiary's material/content version. `has_readings` retains its legacy
-meaning (at least one ready kind); it never proves all requested kinds are ready.
-New consumers process missing kinds per beneficiary and conservatively reprocess requested
-kinds when talking to an older provider without the list. Existing request fields and paths
-are unchanged; private copies must not share another beneficiary's processing grant.
+Collected-original delivery requires `readings` and `renditions` for every
+beneficiary and demand item. They describe the ready kinds for that specific
+copy and version, with the latest ready rendition number, digest and rule.
+KnowFeed processes only missing requested kinds. Each beneficiary gets a
+separate grant for each reading of their own copy.
 
 - Schema: `user-data/v2/user-data.schema.json`, generated from
   `knowbase-backend/app/app/interfaces/schemas/` (`user_library.py`,
@@ -124,14 +122,21 @@ checkbox requests only applicable body and page text. Table extraction needs
 separate approval.
 
 KnowFeed consumes [reading-orders/v1](reading-orders/v1/orders.json) with
-`knowbase:user-data-supply`. Each row of `GET /processing/pending` is one
-operation. Send that row to `POST /processing/grants` once. The grant covers
-the original and one result for the specified reading and rule. If a response
-is lost, check `GET /processing/attempts/{operation}`. Keep unresolved and
-legacy attempts on hold. Only a recorded failure can lead to a user-approved
-retry. The three-field grant request remains valid for collected and
-disclosure originals. Run `python -m scripts.export_original_evidence --write`
-from the backend app to update the schema, KnowFeed model and lock together.
+`knowbase:user-data-supply`. All sources use a single `ProcessingOrder` with
+owner, material ID, version number, operation UUID, reading kind and rule.
+For uploads, take the complete order from `GET /processing/pending`.
+For disclosure and collected originals, persist the operation before claiming,
+include the accepted delivery's `handoff` UUID and verify the demand still needs
+this reading. Send the order once to `POST /processing/grants`. The grant covers
+only the original and one result with that reading and rule. If the demand
+is withdrawn, submit the same order to `POST /processing/withdrawals`.
+The owner can inspect and withdraw a collected attempt in the web client.
+
+After a lost response use only `GET /processing/attempts/{operation}` and
+match the returned order. Hold unresolved operations and legacy attempts for
+review. Retry a recorded failure only with a fresh authorization and operation.
+Run `python -m scripts.export_original_evidence --write` from the backend app
+to update the schema, KnowFeed model and lock together.
 
 Readings written back by knowfeed are stored in knowbase's PostgreSQL (SDD 0043
 section 5): `POST /processing/grants/{grant}/renditions/text` takes UTF-8 text as
