@@ -174,6 +174,25 @@ client id), `_SUBJECT_ALLOWLIST` and `_REQUIRED_SCOPE` (`knowbase:<relation>`);
 the hyphens in a relation become underscores
 (`SERVICE_AUTH_USER_DATA_READ_CALLERS`).
 
+## Standardization in the data administration console
+
+The admin browser uses `/api/admin/v1/user-data/standards` with the selected
+KnowBase staff identity. This is separate from the KnowFeed delivery contract.
+Intake and standards staff use `GET /fields` and `GET /fields/{row}` to check
+accessible public source rows, comparisons and conversion inputs. The item ID,
+version, table edition and row ID must stay together. Private tables are outside
+this view.
+
+Standards staff use `GET /rules`, `GET /choices/{row}` and
+`GET /drafts/{draft}` to review definitions, current edits and the most recent
+trial for the exact revision. Saving with `POST /drafts` or testing with
+`POST /trials` additionally requires current draft authority. Supply the base
+revision and table digest for edits, and the saved version, digest and independent
+expectations for a trial. A trial never changes an official fact. A change of
+draft invalidates prior trial evidence for release. On a lost reply the original
+operator uses `GET /receipts/{operation}` and keeps the same operation ID.
+Recheck the source and the current revision before another decision.
+
 ## Data request (`data-request/v1`, SDD 0043 section 3.1)
 
 - Schema: `data-request/v1/data-request.schema.json`, generated from
