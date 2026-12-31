@@ -26,66 +26,6 @@
       "title": "AddNeedsIn",
       "type": "object"
     },
-    "Attribute": {
-      "additionalProperties": false,
-      "properties": {
-        "applies_to": {
-          "pattern": "^[a-z][a-z0-9_]{0,39}$",
-          "title": "Applies To",
-          "type": "string"
-        },
-        "choices": {
-          "default": [],
-          "items": {
-            "$ref": "#/$defs/Option"
-          },
-          "title": "Choices",
-          "type": "array"
-        },
-        "code": {
-          "pattern": "^[a-z][a-z0-9_]{0,39}$",
-          "title": "Code",
-          "type": "string"
-        },
-        "label": {
-          "maxLength": 100,
-          "minLength": 1,
-          "title": "Label",
-          "type": "string"
-        },
-        "max_items": {
-          "default": 1,
-          "maximum": 100,
-          "minimum": 1,
-          "title": "Max Items",
-          "type": "integer"
-        },
-        "max_text": {
-          "default": 100,
-          "maximum": 256,
-          "minimum": 1,
-          "title": "Max Text",
-          "type": "integer"
-        },
-        "operator": {
-          "enum": [
-            "equal",
-            "includes",
-            "substring"
-          ],
-          "title": "Operator",
-          "type": "string"
-        }
-      },
-      "required": [
-        "code",
-        "label",
-        "applies_to",
-        "operator"
-      ],
-      "title": "Attribute",
-      "type": "object"
-    },
     "BindingCheckItemIn": {
       "additionalProperties": false,
       "description": "专家绑定的一份：作者（绑的那个人）、资料、钉的那一版。",
@@ -1475,6 +1415,17 @@
     "Definition": {
       "additionalProperties": false,
       "properties": {
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Policies"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "industries": {
           "items": {
             "$ref": "#/$defs/Industry"
@@ -1484,7 +1435,7 @@
           "type": "array"
         },
         "program": {
-          "maximum": 1,
+          "maximum": 2,
           "minimum": 1,
           "title": "Program",
           "type": "integer"
@@ -2109,6 +2060,101 @@
         "resolvable"
       ],
       "title": "DescriptionRead",
+      "type": "object"
+    },
+    "Dimension": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "applies_to": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Applies To",
+          "type": "string"
+        },
+        "choices": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Choices",
+          "type": "array"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "disabled": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "type": "string"
+          },
+          "title": "Disabled",
+          "type": "array"
+        },
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "max_items": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Items",
+          "type": "integer"
+        },
+        "max_text": {
+          "default": 100,
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Max Text",
+          "type": "integer"
+        },
+        "meaning": {
+          "title": "Meaning",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "equal",
+            "includes",
+            "substring"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "applies_to",
+        "operator",
+        "meaning",
+        "active",
+        "required",
+        "when",
+        "disabled"
+      ],
+      "title": "Dimension",
       "type": "object"
     },
     "ExpertIn": {
@@ -4461,6 +4507,92 @@
         "live"
       ],
       "title": "PlatformProcessRead",
+      "type": "object"
+    },
+    "Policies": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/Policy"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "revision",
+        "digest",
+        "rules"
+      ],
+      "title": "Policies",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "choices": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "maxItems": 256,
+          "title": "Choices",
+          "type": "array"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "disabled": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "type": "string"
+          },
+          "title": "Disabled",
+          "type": "array"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "active",
+        "required"
+      ],
+      "title": "Policy",
       "type": "object"
     },
     "PreferenceIn": {
@@ -7057,7 +7189,7 @@
       "properties": {
         "attributes": {
           "items": {
-            "$ref": "#/$defs/Attribute"
+            "$ref": "#/$defs/Dimension"
           },
           "title": "Attributes",
           "type": "array"
@@ -7175,6 +7307,27 @@
         "subject_kinds"
       ],
       "title": "VocabularyRead",
+      "type": "object"
+    },
+    "When": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "value"
+      ],
+      "title": "When",
       "type": "object"
     }
   },
