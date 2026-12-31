@@ -124,8 +124,11 @@ separate approval.
 KnowFeed consumes [reading-orders/v1](reading-orders/v1/orders.json) with
 `knowbase:user-data-supply`. All sources use a single `ProcessingOrder` with
 owner, material ID, version number, operation UUID, reading kind and rule.
-For uploads, take the complete order from `GET /processing/pending`.
-For disclosure and collected originals, persist the operation before claiming,
+For uploads and approved retries, take the complete order from
+`GET /processing/pending`. Keep the handoff on a retry of a supplied reading.
+Read only the authorized original. Do not contact the channel or reissue the
+failed operation. For initial disclosure and collected originals, persist the
+operation before claiming,
 include the accepted delivery's `handoff` UUID and verify the demand still needs
 this reading. Send the order once to `POST /processing/grants`. The grant covers
 only the original and one result with that reading and rule. If the demand
