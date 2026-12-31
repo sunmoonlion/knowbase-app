@@ -123,6 +123,16 @@ attempt. GET with `?operation=` retrieves the original receipt. The upload
 checkbox requests only applicable body and page text. Table extraction needs
 separate approval.
 
+A quality return pauses that reading. The owner's library lists the most recent
+30 batches plus every batch with a pending request at
+`GET /api/web/v1/library/uploads`. Each entry gives `batch` and `pending`.
+Read `GET /api/web/v1/library/uploads/{batch}` for each item's `returns`.
+Submit a requested explanation once under
+`POST /api/web/v1/library/uploads/{batch}/{item}/returns/{request}` with
+a fresh `operation` UUID and `answer` (1–240 characters). If the response is
+lost, read the same batch and match the request and reply operation. This
+does not replace the original, request a reading or reopen an authorization.
+
 For each disclosed or collected delivery the KnowFeed fetch worker and its
 scheduled checks call `GET /processing/handoffs/{handoff}` with
 `knowbase:user-data-supply`. Send the ASCII JSON `HandoffItem` in
@@ -134,6 +144,17 @@ review reports evidence, balance, mapping or missing fields. Verify both the
 request digest and the complete set of requested kinds. Only an explicit
 `missing` with a matching rule can lead to a new order. The scheduled check
 only reads. It never resubmits a delivery, issues a grant or orders a file.
+
+For channel returns KnowFeed's scheduler also reads
+`GET /processing/returns?after={sequence}&limit={limit}` with
+`knowbase:user-data-supply`. Start at zero and use a limit of 1–200.
+Only advance after persisting the strictly increasing `SourceReturn` records.
+Match the return operation, original reading operation (`source`), handoff,
+material version, digest, kind and rule to one retained delivery and fetch
+attempt. A mismatch stays unresolved. Only the active assignee may inspect
+the original attempt. A returned reading reports `review` with reason
+`source` and keeps its prior edition when known. Other readings are unchanged.
+A return never permits another fetch, grant or charge.
 
 KnowFeed consumes [reading-orders/v1](reading-orders/v1/orders.json) with
 `knowbase:user-data-supply`. All sources use a single `ProcessingOrder` with

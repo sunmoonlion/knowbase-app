@@ -226,7 +226,8 @@
                   "evidence",
                   "balance",
                   "mapping",
-                  "fields"
+                  "fields",
+                  "source"
                 ],
                 "type": "string"
               },
@@ -518,6 +519,106 @@
       "recorded"
     ],
     "title": "ReferencesRead",
+    "type": "object"
+  },
+  "SourceReturn": {
+    "additionalProperties": false,
+    "description": "Locate a KnowFeed handoff without authorizing another fetch.",
+    "properties": {
+      "field": {
+        "maxLength": 128,
+        "minLength": 1,
+        "title": "Field",
+        "type": "string"
+      },
+      "handoff": {
+        "format": "uuid",
+        "title": "Handoff",
+        "type": "string"
+      },
+      "kind": {
+        "enum": [
+          "text",
+          "pages",
+          "table"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "location": {
+        "maxLength": 240,
+        "minLength": 1,
+        "title": "Location",
+        "type": "string"
+      },
+      "material_id": {
+        "format": "uuid",
+        "title": "Material Id",
+        "type": "string"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "problem": {
+        "enum": [
+          "damaged",
+          "content",
+          "format"
+        ],
+        "title": "Problem",
+        "type": "string"
+      },
+      "reason": {
+        "maxLength": 240,
+        "minLength": 1,
+        "title": "Reason",
+        "type": "string"
+      },
+      "rule": {
+        "maxLength": 40,
+        "minLength": 1,
+        "title": "Rule",
+        "type": "string"
+      },
+      "sequence": {
+        "exclusiveMinimum": 0,
+        "title": "Sequence",
+        "type": "integer"
+      },
+      "sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      },
+      "source": {
+        "format": "uuid",
+        "title": "Source",
+        "type": "string"
+      },
+      "version_no": {
+        "exclusiveMinimum": 0,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "sequence",
+      "operation",
+      "source",
+      "handoff",
+      "material_id",
+      "version_no",
+      "sha256",
+      "kind",
+      "rule",
+      "field",
+      "problem",
+      "location",
+      "reason"
+    ],
+    "title": "SourceReturn",
     "type": "object"
   }
 }
