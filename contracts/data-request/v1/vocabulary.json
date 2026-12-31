@@ -1,4 +1,133 @@
 {
+  "attributes": [
+    {
+      "applies_to": "research",
+      "choices": [],
+      "code": "institution",
+      "label": "来源机构",
+      "max_items": 1,
+      "max_text": 100,
+      "operator": "substring"
+    },
+    {
+      "applies_to": "research",
+      "choices": [],
+      "code": "analysts",
+      "label": "研究员",
+      "max_items": 20,
+      "max_text": 100,
+      "operator": "includes"
+    },
+    {
+      "applies_to": "research",
+      "choices": [],
+      "code": "rating",
+      "label": "评级",
+      "max_items": 1,
+      "max_text": 100,
+      "operator": "equal"
+    },
+    {
+      "applies_to": "research",
+      "choices": [
+        {
+          "code": "cn",
+          "label": "A股"
+        },
+        {
+          "code": "hk",
+          "label": "港股"
+        },
+        {
+          "code": "us",
+          "label": "美股"
+        },
+        {
+          "code": "other",
+          "label": "其他"
+        }
+      ],
+      "code": "market",
+      "label": "市场",
+      "max_items": 1,
+      "max_text": 100,
+      "operator": "equal"
+    },
+    {
+      "applies_to": "research",
+      "choices": [
+        {
+          "code": "deep",
+          "label": "深度"
+        },
+        {
+          "code": "regular",
+          "label": "一般"
+        }
+      ],
+      "code": "depth",
+      "label": "深度",
+      "max_items": 1,
+      "max_text": 100,
+      "operator": "equal"
+    },
+    {
+      "applies_to": "research",
+      "choices": [
+        {
+          "code": "daily",
+          "label": "日"
+        },
+        {
+          "code": "weekly",
+          "label": "周"
+        },
+        {
+          "code": "monthly",
+          "label": "月"
+        },
+        {
+          "code": "quarterly",
+          "label": "季"
+        },
+        {
+          "code": "yearly",
+          "label": "年"
+        },
+        {
+          "code": "irregular",
+          "label": "不定期"
+        }
+      ],
+      "code": "frequency",
+      "label": "更新频率",
+      "max_items": 1,
+      "max_text": 100,
+      "operator": "equal"
+    },
+    {
+      "applies_to": "research",
+      "choices": [
+        {
+          "code": "initiation",
+          "label": "首次覆盖"
+        },
+        {
+          "code": "rating_change",
+          "label": "评级变动"
+        },
+        {
+          "code": "estimate_change",
+          "label": "预测变动"
+        }
+      ],
+      "code": "forecast",
+      "label": "盈利预测",
+      "max_items": 20,
+      "max_text": 100,
+      "operator": "includes"
+    }
+  ],
   "collectable": {
     "org": [
       "administrative_regulation",
@@ -263,38 +392,6 @@
       "deadline": "+0y 08-31",
       "period_end": "06-30"
     }
-  },
-  "research": {
-    "closed": {
-      "depth": {
-        "deep": "深度",
-        "regular": "一般"
-      },
-      "forecast": {
-        "estimate_change": "预测变动",
-        "initiation": "首次覆盖",
-        "rating_change": "评级变动"
-      },
-      "frequency": {
-        "daily": "日",
-        "irregular": "不定期",
-        "monthly": "月",
-        "quarterly": "季",
-        "weekly": "周",
-        "yearly": "年"
-      },
-      "market": {
-        "cn": "A股",
-        "hk": "港股",
-        "other": "其他",
-        "us": "美股"
-      }
-    },
-    "open": [
-      "institution",
-      "analysts",
-      "rating"
-    ]
   },
   "subject_kinds": [
     "cn_security",

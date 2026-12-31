@@ -26,6 +26,66 @@
       "title": "AddNeedsIn",
       "type": "object"
     },
+    "Attribute": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_to": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Applies To",
+          "type": "string"
+        },
+        "choices": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Choices",
+          "type": "array"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "max_items": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Items",
+          "type": "integer"
+        },
+        "max_text": {
+          "default": 100,
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Max Text",
+          "type": "integer"
+        },
+        "operator": {
+          "enum": [
+            "equal",
+            "includes",
+            "substring"
+          ],
+          "title": "Operator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "applies_to",
+        "operator"
+      ],
+      "title": "Attribute",
+      "type": "object"
+    },
     "BindingCheckItemIn": {
       "additionalProperties": false,
       "description": "专家绑定的一份：作者（绑的那个人）、资料、钉的那一版。",
@@ -3974,6 +4034,28 @@
       "title": "MetricRowRead",
       "type": "object"
     },
+    "Option": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "label"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
     "OutputWritten": {
       "properties": {
         "material_id": {
@@ -6973,6 +7055,13 @@
     "VocabularyRead": {
       "description": "整份词表（SDD 0049）：类型的大类与细类，各封闭维度的取值清单，开放维度的格式。",
       "properties": {
+        "attributes": {
+          "items": {
+            "$ref": "#/$defs/Attribute"
+          },
+          "title": "Attributes",
+          "type": "array"
+        },
         "classification_revision": {
           "title": "Classification Revision",
           "type": "integer"
@@ -7045,11 +7134,6 @@
           "title": "Periodic",
           "type": "object"
         },
-        "research": {
-          "additionalProperties": true,
-          "title": "Research",
-          "type": "object"
-        },
         "specialties": {
           "items": {
             "$ref": "#/$defs/SpecialtyOption"
@@ -7086,7 +7170,7 @@
         "industries",
         "specialties",
         "languages",
-        "research",
+        "attributes",
         "formats",
         "subject_kinds"
       ],
