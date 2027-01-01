@@ -199,6 +199,23 @@ review. Retry a recorded failure only with a fresh authorization and operation.
 Run `python -m scripts.export_original_evidence --write` from the backend app
 to update the schema, KnowFeed model and lock together.
 
+The same service scope and generated model include `CopyCheck` and
+`CopyReceipt`. Only KnowFeed can call `GET /supply-checks` (exclusive UUID
+cursor `after`, `limit` 1–200). A check binds a disposal record and revision,
+step operation, request time, collected owner, material, numbered edition,
+arrival, original handoff, source revision and content digest. It permits no
+read of the user's bytes and no early retirement. Check the matching verified
+delivery and its own storage generation. Leave a missing or ambiguous match
+pending. Send the complete check, delivery and generation UUIDs and observation
+time once to `POST /supply-checks/{operation}`. A retained copy requires a
+verified future retention deadline. A cleared copy requires the original
+retirement UUID and verified absence of that generation. KnowBase holds the
+edition until each affected handoff is confirmed. An identical receipt
+returns the recorded result. Conflicting and withdrawn requests return 409.
+After an uncertain response only `GET /supply-checks/{operation}` can be used.
+A null result is still unconfirmed. The owner's progress shows the result
+and any independent retention term without the supplier's identifiers.
+
 KnowFeed uses the claimed grant to post UTF-8 to
 `/processing/grants/{grant}/renditions/text` with optional `title` and
 `published_on`, or page-numbered rows to `.../renditions/pages`. Keep an

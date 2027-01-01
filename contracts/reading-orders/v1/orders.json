@@ -47,6 +47,242 @@
     "title": "CollectedOriginalRead",
     "type": "object"
   },
+  "CopyCheck": {
+    "additionalProperties": false,
+    "description": "Only a check of the original handoff, never a request to delete or fetch.",
+    "properties": {
+      "arrival": {
+        "format": "uuid",
+        "title": "Arrival",
+        "type": "string"
+      },
+      "digest": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Digest",
+        "type": "string"
+      },
+      "edition": {
+        "format": "uuid",
+        "title": "Edition",
+        "type": "string"
+      },
+      "handoff": {
+        "format": "uuid",
+        "title": "Handoff",
+        "type": "string"
+      },
+      "material_id": {
+        "format": "uuid",
+        "title": "Material Id",
+        "type": "string"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "origin_revision": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Origin Revision",
+        "type": "string"
+      },
+      "owner": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Owner",
+        "type": "string"
+      },
+      "record": {
+        "format": "uuid",
+        "title": "Record",
+        "type": "string"
+      },
+      "requested": {
+        "format": "date-time",
+        "title": "Requested",
+        "type": "string"
+      },
+      "revision": {
+        "exclusiveMinimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "version_no": {
+        "exclusiveMinimum": 0,
+        "title": "Version No",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "record",
+      "revision",
+      "operation",
+      "requested",
+      "material_id",
+      "edition",
+      "version_no",
+      "arrival",
+      "owner",
+      "handoff",
+      "origin_revision",
+      "digest"
+    ],
+    "title": "CopyCheck",
+    "type": "object"
+  },
+  "CopyReceipt": {
+    "$defs": {
+      "CopyCheck": {
+        "additionalProperties": false,
+        "description": "Only a check of the original handoff, never a request to delete or fetch.",
+        "properties": {
+          "arrival": {
+            "format": "uuid",
+            "title": "Arrival",
+            "type": "string"
+          },
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Digest",
+            "type": "string"
+          },
+          "edition": {
+            "format": "uuid",
+            "title": "Edition",
+            "type": "string"
+          },
+          "handoff": {
+            "format": "uuid",
+            "title": "Handoff",
+            "type": "string"
+          },
+          "material_id": {
+            "format": "uuid",
+            "title": "Material Id",
+            "type": "string"
+          },
+          "operation": {
+            "format": "uuid",
+            "title": "Operation",
+            "type": "string"
+          },
+          "origin_revision": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Origin Revision",
+            "type": "string"
+          },
+          "owner": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Owner",
+            "type": "string"
+          },
+          "record": {
+            "format": "uuid",
+            "title": "Record",
+            "type": "string"
+          },
+          "requested": {
+            "format": "date-time",
+            "title": "Requested",
+            "type": "string"
+          },
+          "revision": {
+            "exclusiveMinimum": 0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "version_no": {
+            "exclusiveMinimum": 0,
+            "title": "Version No",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "record",
+          "revision",
+          "operation",
+          "requested",
+          "material_id",
+          "edition",
+          "version_no",
+          "arrival",
+          "owner",
+          "handoff",
+          "origin_revision",
+          "digest"
+        ],
+        "title": "CopyCheck",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "check": {
+        "$ref": "#/$defs/CopyCheck"
+      },
+      "delivery": {
+        "format": "uuid",
+        "title": "Delivery",
+        "type": "string"
+      },
+      "generation": {
+        "format": "uuid",
+        "title": "Generation",
+        "type": "string"
+      },
+      "keep_until": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Keep Until"
+      },
+      "observed": {
+        "format": "date-time",
+        "title": "Observed",
+        "type": "string"
+      },
+      "retirement": {
+        "anyOf": [
+          {
+            "format": "uuid",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Retirement"
+      },
+      "state": {
+        "enum": [
+          "cleared",
+          "retained"
+        ],
+        "title": "State",
+        "type": "string"
+      }
+    },
+    "required": [
+      "check",
+      "delivery",
+      "generation",
+      "observed",
+      "state",
+      "retirement",
+      "keep_until"
+    ],
+    "title": "CopyReceipt",
+    "type": "object"
+  },
   "HandoffItem": {
     "$defs": {
       "FactKeyModel": {
