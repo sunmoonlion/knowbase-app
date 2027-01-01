@@ -14,3 +14,13 @@ KnowBase 维护持有关系，KnowLab 核本人冻结记录，KnowMart 核买家
 个人库凭本人会话 GET `/api/web/v1/library/methods` 和 `/api/web/v1/library/methods/{持有号}`。列表和详情不返原始身份、交接载荷或程序实现。游标失效重新从第一页核实。登录只保留方法种类与持有号，拒绝混用资料定位。缺少运行资格证据时，页面只供核对。
 
 在 KnowBase 后端 app 目录执行 `python -m scripts.export_method_holdings --check`，对照领域契约、[客户端模板](client.py.in)、两端生成客户端及各自契约锁。改动维护源后去掉检查参数再生成。迁移 0036 只新增持有和来源表，不从上架、测试、登记或当前工作稿猜测持有。已有持有记录时拒绝回退，需先保全原凭据和回执。
+
+## 已持有的本人版本分类
+
+工坊从本人冻结版详情 GET `/api/web/v1/method-units/{method_id}/formal-versions/{version}/classification`。KnowLab 先按本人核准入和原冻结命令，按原交接内容计算摘要，再以工坊服务身份请求 KnowBase 的 `/api/internal/v1/method-holdings/author/{author_operation}/classification`。两个接口的 GET 默认查当前分类，带 `operation` 只查该次修订。当前页从发布目录取可选节点，原号查回不依赖当前目录。找不到准确的作者依据时不补建持有。目录暂不可用时保留原记录。
+
+作者明示保存才 POST。页面交冻结定义 `digest`、新的分类操作号、预期记录修订、所用目录修订、服务行业和专业编码。KnowLab 核对本人和原版，以原交接全文的 `payload_sha256` 替换 `digest`，传 [AuthorEdit](author-classification.json)。KnowBase 锁定该作者持有和发布版，按专业所属行业分组。首次修订从 0 开始核对。相同操作号和相同正文查回原结果，异文、过期或持有冲突不写入。超时或回执不符只用原号 GET。回执含采用修订、分组归属和当时的完整路径。分类不改冻结定义、市场公开版、执行资格或费用。市场交接契约不变。
+
+个人库按当前会话 GET `/api/web/v1/library/classification-branches` 取可见服务行业及专业分支。知识与两类方法共用 `classification` 筛选，研究对象行业仅适用于知识。列表先核本人，再按同组匹配并统计、分页。方法详情和列表返回 `classification`，无依据时为空值，有依据且明确未分类时归属为空字典。筛选时另报 `classification_pending`。旧的未声明查询参数直接拒绝。
+
+迁移 0074 单独保存每次作者分类与原交接的引用，存在分类回执时拒绝降级。导出命令同时核对 KnowLab 的分类模型、网页选取控件、文案与消费锁。网页维护源在 KnowBase 用户端 `app/contracts/specialty.ts`、`app/components/common/specialty-picker.tsx` 和各语言包的 `specialty` 节。

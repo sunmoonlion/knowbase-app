@@ -1,0 +1,143 @@
+{
+  "AuthorEdit": {
+    "additionalProperties": false,
+    "properties": {
+      "classification_revision": {
+        "exclusiveMinimum": 0,
+        "title": "Classification Revision",
+        "type": "integer"
+      },
+      "expected_revision": {
+        "minimum": 0,
+        "title": "Expected Revision",
+        "type": "integer"
+      },
+      "operation": {
+        "format": "uuid",
+        "title": "Operation",
+        "type": "string"
+      },
+      "payload_sha256": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Payload Sha256",
+        "type": "string"
+      },
+      "service_industries": {
+        "items": {
+          "pattern": "^ind_[a-z0-9]{4,12}$",
+          "type": "string"
+        },
+        "title": "Service Industries",
+        "type": "array"
+      },
+      "specialties": {
+        "items": {
+          "pattern": "^spc_[a-z0-9]{4,12}$",
+          "type": "string"
+        },
+        "title": "Specialties",
+        "type": "array"
+      }
+    },
+    "required": [
+      "operation",
+      "expected_revision",
+      "classification_revision",
+      "service_industries",
+      "specialties",
+      "payload_sha256"
+    ],
+    "title": "AuthorEdit",
+    "type": "object"
+  },
+  "AuthorView": {
+    "$defs": {
+      "MethodAssignment": {
+        "additionalProperties": false,
+        "properties": {
+          "affiliations": {
+            "patternProperties": {
+              "^ind_[a-z0-9]{4,12}$": {
+                "items": {
+                  "pattern": "^spc_[a-z0-9]{4,12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Affiliations",
+            "type": "object"
+          },
+          "classification_revision": {
+            "exclusiveMinimum": 0,
+            "title": "Classification Revision",
+            "type": "integer"
+          },
+          "paths": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Paths",
+            "type": "array"
+          },
+          "revision": {
+            "exclusiveMinimum": 0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision",
+          "classification_revision",
+          "affiliations",
+          "paths"
+        ],
+        "title": "MethodAssignment",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "assignment": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MethodAssignment"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "author_operation": {
+        "format": "uuid",
+        "title": "Author Operation",
+        "type": "string"
+      },
+      "operation": {
+        "anyOf": [
+          {
+            "format": "uuid",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Operation"
+      },
+      "payload_sha256": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Payload Sha256",
+        "type": "string"
+      }
+    },
+    "required": [
+      "author_operation",
+      "payload_sha256",
+      "operation",
+      "assignment"
+    ],
+    "title": "AuthorView",
+    "type": "object"
+  }
+}
