@@ -33,10 +33,17 @@ create a holding and is removed only from the owner's library. The additions
 to the schema are PublicCard, PublicCards, FavoriteDecision and FavoriteReceipt.
 
 KnowBench checks GET /reading-references/{reference} with the same user's
-exchanged token. ReadingReference and ReadingPin identify the original version,
-reading, row and optional half-open Unicode range for one purpose. The reference
-expires after 15 minutes and can be withdrawn. Checking it returns no text or
-notes and grants no right to disclose data or execute a task.
+exchanged token. ReadingReference identifies one purpose and content version.
+Original tables retain their sheet and row. ReadingPin pins page or text
+revisions and supports a half-open Unicode range. For a processed table the
+personal reader must supply the returned row_id together with its read_id and
+number. KnowBase checks that row against the original holder, version and
+approved table revision. The resulting kind is facts. FactPin identifies the
+revision, digest, raw or standard layer and immutable row_id. The displayed
+number cannot select another row. Sheet and range are null. Checking a
+reference returns no values, text or notes and grants no right to disclose
+data or execute a task. A reference expires after 15 minutes and can be
+withdrawn.
 
 For original delivery, KnowFeed verifies `PublicOriginalRead` or one
 `CollectedOriginalRead` per beneficiary and demand item. Both attest to the
