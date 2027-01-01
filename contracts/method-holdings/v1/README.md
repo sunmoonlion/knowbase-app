@@ -23,4 +23,4 @@ KnowBase 维护持有关系，KnowLab 核本人冻结记录，KnowMart 核买家
 
 个人库按当前会话 GET `/api/web/v1/library/classification-branches` 取可见服务行业及专业分支。知识与两类方法共用 `classification` 筛选，研究对象行业仅适用于知识。列表先核本人，再按同组匹配并统计、分页。方法详情和列表返回 `classification`，无依据时为空值，有依据且明确未分类时归属为空字典。筛选时另报 `classification_pending`。旧的未声明查询参数直接拒绝。
 
-迁移 0074 单独保存每次作者分类与原交接的引用，存在分类回执时拒绝降级。持有契约导出命令核对 KnowLab 的分类模型。另在相同位置用 `python -m scripts.export_specialties --check` 核对 KnowLab、KnowBench 使用的路径投影、选取控件、文案和各自消费锁。网页维护源在 KnowBase 用户端 `app/contracts/specialty.ts`、`app/components/common/specialty-picker.tsx` 和各语言包的 `specialty` 节。
+迁移 0074 单独保存每次作者分类与原交接的引用，存在分类回执时拒绝降级。持有契约导出命令核对 KnowLab 的分类模型。另在相同位置用 `python -m scripts.export_specialties --check` 核对 KnowLab 用户端、KnowBench 用户端和管理端使用的路径投影、选取控件和文案，按应用核对消费锁。网页维护源在 KnowBase 用户端 `app/contracts/specialty.ts`、`app/components/common/specialty-picker.tsx` 和各语言包的 `specialty` 节。
