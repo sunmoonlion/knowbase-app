@@ -1,4 +1,49 @@
 {
+  "$defs": {
+    "RelatedPublication": {
+      "additionalProperties": false,
+      "description": "Another numbered publication of this issuer, identified to the edition.",
+      "properties": {
+        "edition": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+          "title": "Edition",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "erratum",
+            "replaces"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "publication": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+          "title": "Publication",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+          "title": "Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "publication",
+        "revision",
+        "edition"
+      ],
+      "title": "RelatedPublication",
+      "type": "object"
+    }
+  },
   "additionalProperties": false,
   "description": "Opaque identifiers are compared only inside the issuer's namespace.",
   "properties": {
@@ -75,12 +120,7 @@
       "title": "Issuer"
     },
     "kind": {
-      "enum": [
-        "publication",
-        "periodic",
-        "bulletin",
-        "response"
-      ],
+      "pattern": "^[a-z][a-z0-9_]{0,39}$",
       "title": "Kind",
       "type": "string"
     },
@@ -98,6 +138,17 @@
       ],
       "default": null,
       "title": "Publication"
+    },
+    "related": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RelatedPublication"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "revision": {
       "anyOf": [
