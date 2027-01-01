@@ -128,31 +128,6 @@
       "operator": "includes"
     }
   ],
-  "collectable": {
-    "org": [
-      "administrative_regulation",
-      "census",
-      "departmental_rule",
-      "judicial_interpretation",
-      "law",
-      "local_regulation",
-      "normative_document",
-      "policy_interpretation",
-      "statistical_bulletin",
-      "statistical_data"
-    ],
-    "security": [
-      "annual_report",
-      "interim_announcement",
-      "ir_activity",
-      "listing_announcement",
-      "prospectus",
-      "q1_report",
-      "q3_report",
-      "regulatory_letter",
-      "semiannual_report"
-    ]
-  },
   "doc_classes": {
     "briefing": {
       "name": "简报",

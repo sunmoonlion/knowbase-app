@@ -8,6 +8,21 @@
 
 ## User data v4 (`user-data/v2`, SDD 0043)
 
+KnowBench reads the current `GET /resolutions/{id}?upload_for={task_uuid}`
+with the owner's exchanged token. The service rejects a historical revision or
+a different consumer. Only a missing document with a subject and a source
+policy allowing a personal upload can receive a link. A source query excludes
+upload. `upload_refs` maps zero-based item positions to 15-minute references.
+The map is empty on ordinary reads. References are excluded from review
+digests and confirmation requests.
+
+The upload page sends only `from=knowbench` and `ref` through login.
+`GET /api/web/v1/cross-app/uploads/{ref}` checks the session owner, application,
+current revision and item. It returns the prefill, expiry and optional configured
+return URL. Missing, expired and inaccessible links yield 404. A temporary 503
+can be checked again using the same link. Neither lookup nor return creates an
+access grant, changes display or confirms the request.
+
 KnowMart uses its exchanged user token for GET /public-cards (name filter,
 one-based page, up to 20 cards), POST /favorites (operation, material_id,
 version_no and expected revision) and GET /favorites/{operation}. All paths

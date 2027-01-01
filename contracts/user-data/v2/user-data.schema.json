@@ -5811,6 +5811,14 @@
           ],
           "title": "Task Ref"
         },
+        "upload_refs": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Upload Refs",
+          "type": "object"
+        },
         "vocab_version": {
           "title": "Vocab Version",
           "type": "integer"
@@ -5824,7 +5832,8 @@
         "vocab_version",
         "task_ref",
         "items",
-        "created_at"
+        "created_at",
+        "upload_refs"
       ],
       "title": "ResolutionRead",
       "type": "object"
@@ -7413,16 +7422,6 @@
         "classification_revision": {
           "title": "Classification Revision",
           "type": "integer"
-        },
-        "collectable": {
-          "additionalProperties": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "title": "Collectable",
-          "type": "object"
         },
         "doc_classes": {
           "additionalProperties": {
