@@ -354,8 +354,34 @@ confirmations remain valid for authorized admission and grant renewal; this fix
 does not delete confirmation records or change the wire schema. Legacy stored
 `waiting` results should be refreshed before a new task proceeds.
 
+### Returning to a signed material use (`user-data/v2`)
+
+KnowBench resolves the owner's original task or session. The executor uses
+the owner's exchanged token and
+`GET /run-grants/{grant_id}/materials/{material_id}/versions/{version_no}/use`
+to verify a single signed input. `RunUse` identifies its process, reference,
+revision, deadline, and impact on released reads, pending reads, other items
+and separate authorizations. To withdraw this item append `/withdraw` to the
+same path and POST `ReadWithdrawal` with `operation_id`, `revision` and
+`preview_id`. A changed preview requires a new decision. Recover an uncertain
+response by reading the same item and matching `withdrawal_id` to the original
+operation. Other items keep their own version requirements. First-read session
+authorization cannot be renewed automatically after withdrawal. The version
+is an integer from 1 through 2147483647. Both item routes and the method
+withdrawal route reject query parameters. KnowLab test and platform grants
+are returned by their issuer through the service API. Personal incubation
+grants are scoped to KnowLab and cannot be returned through that API.
+
 ### KnowBench formal-method reads (`user-data/v2`)
 
-An authenticated material owner using KnowBench can post a `MethodParentRequest` to `/method-parent-grants` to pin one task, original version, SHA-256 and expiry. This grants access exclusively through an approved method invocation. To reuse an existing owner-issued delegation, its reference must be bound to the same formal task. An owner posts `MethodReadConsent` to `/run-grants/{grant_id}/method-read-consents` and can revoke it with DELETE at the same path followed by `/{method_call_id}`. The parent and leaf grants must both be active when the bytes are released.
+The material owner approves one invocation with
+`POST /method-read-consents` and a `MethodParentRequest` pinning the task,
+method path, material, version, SHA-256 and expiry. Only a matching method
+invocation may use the parent grant. Look up the original receipt with
+`GET /method-read-consents/{call_id}`. Withdraw that leaf with
+`POST /run-grants/{grant_id}/method-read-consents/{call_id}/withdraw`
+and `ReadWithdrawal`. Only the specified leaf ends. The parent and leaf must
+both be active at release. After a lost reply, check the original call and
+operation against the receipt before relying on the result.
 
 The data MCP tool `read_method_input` takes `material_id` and `version_no`. The short-lived KnowBench token must name only this tool and sign the task, exact method invocation path, purpose and pinned input. Its structured result contains `text` and a `source` receipt with `material_id`, `version_no`, full `sha256`, `grant_id` and `method_call_id`. This operation supports a displayed, owner-held UTF-8 text original up to 16,000 bytes.
