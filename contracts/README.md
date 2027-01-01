@@ -58,7 +58,7 @@ recorded count in `ReferencesRead` before requesting processing.
   `app/domain/processing_order.py`. `tests/test_user_library_contract.py`
   keeps it byte-identical. `user-data/v1` (per user x app partitions, SDD 0042)
   was removed on 2026-10-28 (decisions ⑰); all apps call v2.
-- All paths are under `/api/internal/v2/user-data`. Materials are no longer
+- Internal paths are under `/api/internal/v2/user-data`. Materials are no longer
   partitioned by app: a user token's `azp` only names the app acting for the
   user, and what an app sees is governed by the user's consent (`app:<app>`).
 
@@ -70,6 +70,26 @@ are unchanged: the expected base revision is an internal repository condition, n
 new client field. This guards overlapping resolution work, not a user's edits based on
 an old page after the other write has already finished. It also does not make a timed-out
 append idempotent: replaying an existing need key still returns `need_key_taken`.
+
+The owner's KnowBase web session handles personal uploads. App tokens can
+read authorized materials and versions. They cannot create or append a
+personal file. The file picker and version detail share one intake flow
+under `/api/web/v1/library/uploads`.
+
+1. `POST /{batch}/{item}` reserves a relative path, byte length and SHA-256
+   digest. From version detail, `base` identifies the owner's original
+   `material_id` and `version_no` even when the new file has another name.
+   These values are fixed for that item. `PUT /{batch}/{item}/parts/{index}`
+   fills a missing part.
+2. `GET /{batch}/{item}/review?page=0` compares the complete file with
+   accessible versions. Confirm a separate copy, a reference to identical
+   content or an append to the selected current version. Send the review
+   digest, page, choice and destination to `POST /{batch}/{item}/save`.
+   An append requires the chosen material and expected version.
+3. A changed comparison returns HTTP 409. Keep the uploaded item, review
+   the updated choices and obtain a fresh decision. If the outcome is
+   unknown, read `GET /{batch}` and match the original item before taking
+   any further action. Its saved receipt identifies the actual version.
 
 The owner reviews description changes in the KnowBase web session. Under
 `/api/web/v1/library/materials/{material_id}/description`, `POST /preview`
@@ -89,7 +109,7 @@ selected app. It does not change earlier versions or grant runtime access.
 
 | Caller | Authorization | What |
 | --- | --- | --- |
-| The user, via an app backend | user token | materials, versions, descriptions (read only), licences, shelf, uses (`app:*`, `market`, `expert:*`), platform consents (items may be empty: an account-level consent to the process), subscriptions (knowfeed only), run grants (delegation, session, incubation), conversion of outputs, reads log, renditions, lookup, resolutions, confirmations, preferences (read only) |
+| The user, via an app backend | user token | read materials, versions and descriptions, licences, shelf, uses (`app:*`, `market`, `expert:*`), platform consents (items may be empty: an account-level consent to the process), subscriptions (knowfeed only), run grants (delegation, session, incubation), conversion of outputs, reads log, renditions, lookup, resolutions, confirmations, preferences (read only) |
 | knowlab | `knowbase:user-data-grant-test` | test and platform run grants (a machine rerun grant may also carry the test set's public originals, the author's references and frozen bindings next to the `platform:knowlab:rerun:` items, and may carry none of the latter: `platform_use` names the process then, and the user's consent to that process must still be live; an operator grant carries platform items only), ending platform processes, reading whether a process's consent is still there (`GET /service/platform-processes/{kind}/{ref}?subject=`, read-only, `live` = how many items are still consented; 0 means the user withdrew it in knowbase) |
 | knowlab | `knowbase:user-data-directory` | pushing the expert directory, freezing bindings at delivery (each frozen item comes back with its pinned version's `sha256` and the licence at that moment, for the manifest v2 `bindings`; a version is frozen once: freezing it again returns what was frozen the first time, version, licence and digest alike; `preview: true` returns what would be frozen without writing, for the pre-check), checking the bindings before review (`/service/expert-bindings/check`, read-only; items may carry `basis_ref` = `expert:<id>@<version>` to also get the licence frozen with it as `frozen_license`); voiding a freeze that never reached knowmart (`POST /experts/{id}/versions/{v}/freeze/void`, refused with 409 `frozen_in_use` once anyone but the author was granted on it); raising a frozen licence when turning own use public (`POST /experts/{id}/versions/{v}/frozen/{material}/license` with `{author, license, attest: true}`: upward only, the current licence must reach the target, logged in the material's licence history) |
 | knowbench, knowlab | `knowbase:user-data-output` | writing the output zone |
