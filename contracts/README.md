@@ -481,6 +481,24 @@ models in `contracts/object-identities.ts` validate the replies defined in
   decision after an interrupted response. Scan receipts include current
   progress. Leave unresolved actions pending and check the same ID again.
 
+The same comparison opens a correction to a publicly approved name or
+interval. Its `impact` identifies the current approval, other supported names,
+affected public assertions with their own time zones, and references to the
+original approval. The identity queue distinguishes editions even when the
+identifier and version numbers coincide. A correction uses the existing
+`submit` action. Send the reviewed impact digest as `impact` and that approval
+as `claim.basis`. A new or unrelated identity, a missing or changed digest
+or a no-op correction is rejected. Initial claims cannot send an impact digest.
+
+While the independent review is pending, a return or a rejection leaves the
+current name in force. Approval requires the same impact and records the new
+term on the same identity. A changed impact requires another comparison and
+submission. A publisher can withdraw the underlying evidence during review,
+which also invalidates the proposed change. Public search, matching and
+personal evidence use the current approval, while prior decisions retain
+their original numbers and terms. Only a new approval or withdrawal schedules
+a link check. No private records enter the impact preview.
+
 The KnowBase delivery worker examines registered editions and reconciles
 links after evidence changes. A unique reliable match must cover the entire
 business interval. An unknown end cannot establish coverage. A link carries
