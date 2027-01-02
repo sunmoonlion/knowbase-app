@@ -419,3 +419,39 @@ both be active at release. After a lost reply, check the original call and
 operation against the receipt before relying on the result.
 
 The data MCP tool `read_method_input` takes `material_id` and `version_no`. The short-lived KnowBench token must name only this tool and sign the task, exact method invocation path, purpose and pinned input. Its structured result contains `text` and a `source` receipt with `material_id`, `version_no`, full `sha256`, `grant_id` and `method_call_id`. This operation supports a displayed, owner-held UTF-8 text original up to 16,000 bytes.
+
+
+## Object governance in the unified data desk
+
+The KnowBase admin page `/user-data/objects` uses the current staff session.
+All paths below are relative to `/api/admin/v1/user-data/objects`. There is no
+customer identifier, operator override or private graph on these routes.
+
+- `GET /api/admin/v1/user-data/objects` lists explicitly assigned domains. A knowledge
+  governance role alone yields an empty list. Each assignment has its own
+  ID, edit, review and publication rights. Replace the assignment ID on transfer.
+- `GET /{domain}/rules` returns that assignment, its approved channel and
+  publication type pairs, the active rule, any pending draft, and the latest
+  published definition from which the editor can propose a new revision.
+  Shared role and term references come only from current public releases.
+  A local label alone cannot supply a method or data exchange with semantics.
+- `POST /{domain}/rules/preview` evaluates a save, publication, or retirement
+  against the expected revision, assignment, public source versions, original
+  fields and business time. The digest covers the specific evidence. Counts of
+  reliable identifiers refer to eligible fields, not proven entities. An
+  issuer, document subject or explicitly selected dimension is interpreted only
+  in the registered namespace and source. A day must fit the validity interval
+  in full in the named time zone.
+- `POST /{domain}/rules` takes the same command, impact digest, reason and a
+  fresh operation UUID. Only save carries a definition. Publication requires
+  independence from draft participants, rechecked with KnowService and again
+  under the domain lock. Retirement preserves history. Reinstatement is a
+  separate draft and independent decision. These actions never run extraction.
+- `GET /receipts/{operation}` returns the caller's decision while still
+  assigned. Resolve an interrupted response with that ID. Unknown outcomes
+  stay pending. A changed assignment, rule or preview requires fresh review.
+
+The request and response models live in `app/domain/object_rules.py`. The
+admin client validates server replies in `contracts/object-rules.ts`. The
+generated staff action names and separation checks come from the shared roles
+catalog and its `standard_check.py.in` template.
