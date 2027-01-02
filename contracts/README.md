@@ -455,3 +455,34 @@ The request and response models live in `app/domain/object_rules.py`. The
 admin client validates server replies in `contracts/object-rules.ts`. The
 generated staff action names and separation checks come from the shared roles
 catalog and its `standard_check.py.in` template.
+
+
+### Public identity evidence
+
+The same assigned staff page opens the identity queue for a domain. Browser
+models in `contracts/object-identities.ts` validate the replies defined in
+`app/domain/object_identities.py`.
+
+- `GET /{domain}/identities` lists visible candidates with optional `q`,
+  `status` and one-based `page`. It includes current coverage and a preview
+  of up to 16 eligible editions for the next explicit scan. New public
+  arrivals register automatically under the active rule.
+- `GET /{domain}/identities/{candidate}` compares the exact edition, field,
+  rule and business interval with current supporting decisions and returns
+  its decision history and a fresh digest.
+- `POST /{domain}/identities` requires an operation UUID, assignment, digest
+  and reason. An editor can `scan` the preview for a rule or `submit` a
+  proposal for an exact candidate revision. A reviewer can `approve`,
+  `return` or `reject` a named submission after an independent staff
+  check. A publisher can `withdraw` one approved or linked item. Decisions
+  are append-only. A proposal can cite a supporting decision to reuse the
+  identity. Only approval can establish an identity.
+- `GET /identity-receipts/{operation}` resolves the operator's original
+  decision after an interrupted response. Scan receipts include current
+  progress. Leave unresolved actions pending and check the same ID again.
+
+The KnowBase delivery worker examines registered editions and reconciles
+links after evidence changes. A unique reliable match must cover the entire
+business interval. An unknown end cannot establish coverage. A link carries
+no independent authority. A missing grant or source excludes the evidence.
+These actions neither read private files nor schedule processing or billing.
