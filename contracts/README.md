@@ -596,16 +596,24 @@ request a reading, run a model, grant a right or change a public assertion.
   to open the sheet for an exact edition, `pending=true` for the review list,
   or `identity` for the reverse lookup from an object. An optional `at` checks
   a half-open time interval. An unknown end cannot imply ongoing validity.
-  To review one suggested entity, the organization result supplies the exact
+  To review one suggested entity or directed relation, the organization result supplies the exact
   edition plus both `work` and zero-based `position`. Each matching candidate
   carries a `clue.citation` with the original task reference, reading, edition,
-  read receipt and authorized evidence line. A lost release or mismatch hides
+  read receipt and authorized evidence line. For a relation the citation also
+  gives the proposed `pair`. The two labels do not establish either identity.
+  A lost release or mismatch hides
   the evidence and its private names. A targeted lookup then returns 404.
   The opaque `cursor` covers the current owner, selection and visible revisions.
 - `GET /objects` accepts `q` and `cursor`. Select a specific identity and
   authority from current, allowed results. A name alone does not identify
   an object. Creating a private name does not create a public alias.
-- `POST` applies one `link`, `create`, `defer`, `exclude` or `unlink`.
+  In the relation editor, send `rule`, `predicate` and `side` together to
+  restrict results to one endpoint type before paging. The side must be
+  `source` or `target`.
+- `GET /predicates` supplies current published directions, endpoint types,
+  time zones and effective periods visible to the owner. An unpublished or
+  retired definition cannot be used for a new decision.
+- `POST` applies one `link`, `create`, `connect`, `defer`, `exclude` or `unlink`.
   Supply the material, version, operation, evidence digest, candidate and
   expected personal revision. A new manual link uses the sheet digest,
   a null candidate and revision zero. The new candidate ID is the operation.
@@ -616,6 +624,13 @@ request a reading, run a model, grant a right or change a public assertion.
   characters. The server resolves the work and position from the candidate
   and verifies the reading, excerpt and current decision again under lock.
   Do not send a work ID, position or excerpt in the decision.
+  For a relation, `connect` identifies both `source` and `target` by identity,
+  authority revision and domain. Also supply the relationship domain, published
+  rule, predicate and effective term. The server checks both ends, direction,
+  precision and current rules. Only the owner can see this link. Both ends
+  support reverse lookup. Overlapping exclusive claims are returned as
+  `conflict` for review, without modifying public results. Loss of access to
+  an endpoint removes the connection from both directions.
 - `GET /operations/{operation}` returns the owner's original decision number,
   action, time and revision without content. After an uncertain response
   check only this operation. Reopening sources always requires current access.
@@ -624,7 +639,7 @@ The personal view matches explicit identifiers from permitted originals or
 confirmed descriptions against approved identifiers at the evidence date.
 There is no write on browsing. Name matches, ambiguity and missing dates
 cannot create an automatic link. Exclusion applies to one evidence pair.
-An entity suggested by a model always requires personal review. An edit in
+Model suggestions always require personal review. An edit in
 the organization result replaces the suggestion. Discarding it removes it
 from review. Neither adoption nor review performs the other action.
 Unlinking keeps the original. Personal decisions participate in the owner's
