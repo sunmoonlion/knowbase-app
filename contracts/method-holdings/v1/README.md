@@ -13,6 +13,8 @@ KnowBase 维护持有关系，KnowLab 核本人冻结记录，KnowMart 核买家
 
 个人库凭本人会话 GET `/api/web/v1/library/methods` 和 `/api/web/v1/library/methods/{持有号}`。列表和详情不返原始身份、交接载荷或程序实现。游标失效重新从第一页核实。登录只保留方法种类与持有号，拒绝混用资料定位。缺少运行资格证据时，页面只供核对。
 
+方法详情用本人会话转到「我获得的」，由 `GET /api/web/v1/library/authorizations?view=received&authorization_id={持有号}` 逐笔查来源。工具和专家分别为 `held_tool`、`held_expert`，可按种类、标题、原交接号或应用筛选。同一持有号的多笔交接按原回执分行，逐行返回版本、来源、交接号和签发时间。持有号只供定位，`state=unverified` 表示直接委托、编排和公开组合的资格仍须各自核实。资料、读法和任务授权字段不用于表示方法持有。摘要冲突时不返回标题，入口停在来源核对。按号返回版本详情时重新核本人和持有状态。
+
 在 KnowBase 后端 app 目录执行 `python -m scripts.export_method_holdings --check`，对照领域契约、[客户端模板](client.py.in)、两端生成客户端及各自契约锁。改动维护源后去掉检查参数再生成。迁移 0036 只新增持有和来源表，不从上架、测试、登记或当前工作稿猜测持有。已有持有记录时拒绝回退，需先保全原凭据和回执。
 
 ## 已持有的本人版本分类
