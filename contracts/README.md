@@ -469,20 +469,33 @@ models in `contracts/object-identities.ts` validate the replies defined in
   arrivals register automatically under the active rule.
 - `GET /{domain}/identities/{candidate}` compares the exact edition, field,
   rule and business interval with current supporting decisions and returns
-  its decision history and a fresh digest.
+  its decision history and a fresh digest. For a pending, returned or
+  matched candidate, the identity desk can search `/{domain}/records`
+  by entity and preview `?identity=<uuid>`. This reads a live approval
+  of the same entity type in the assigned domain. It does not change the
+  automatic match or expand the list of same-identifier conflicts.
 - `POST /{domain}/identities` requires an operation UUID, assignment, digest
   and reason. An editor can `scan` the preview for a rule or `submit` a
   proposal for an exact candidate revision. A reviewer can `approve`,
   `return` or `reject` a named submission after an independent staff
   check. A publisher can `withdraw` one approved or linked item. Decisions
-  are append-only. A proposal can cite a supporting decision to reuse the
-  identity. Only approval can establish an identity.
+  are append-only. Only approval can establish an identity.
 - `GET /identity-receipts/{operation}` resolves the operator's original
   decision after an interrupted response. Scan receipts include current
   progress. Leave unresolved actions pending and check the same ID again.
 
+To associate new evidence with a stable identity, review `impact.kind=attach`,
+including the source edition, other names, relationships and prior references.
+Submit the comparison digest, `impact.digest` as `impact` and the selected
+approval operation as `claim.basis`. A bare decision reference is insufficient,
+even when identifiers match. The write endpoint does not take an identity ID.
+The reviewer rechecks the same approval and impact. If the approval disappears,
+return or reject the proposal. Independent approvals keep their own periods
+and original evidence. Reusing a reliable code for a different identity in
+an overlapping period remains prohibited.
+
 The same comparison opens a correction to a publicly approved name or
-interval. Its `impact` identifies the current approval, other supported names,
+interval with `impact.kind=correct`. It shows the current approval, other supported names,
 affected public assertions with their own time zones, and references to the
 original approval. The identity queue distinguishes editions even when the
 identifier and version numbers coincide. A correction uses the existing
