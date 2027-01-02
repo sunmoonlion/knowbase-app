@@ -486,3 +486,16 @@ links after evidence changes. A unique reliable match must cover the entire
 business interval. An unknown end cannot establish coverage. A link carries
 no independent authority. A missing grant or source excludes the evidence.
 These actions neither read private files nor schedule processing or billing.
+
+
+### Public reading in the record browser
+
+The intake desk uses `GET /api/admin/v1/user-data/records/{edition}`. The
+`read_access` value is `view` for a currently readable public edition,
+`receipt` for a public version where the operator can only verify past reads,
+and `none` when neither control is available. Only the first case supplies
+rendition pins. The desk drops content when its current proof no longer
+matches. `POST /{edition}/read` checks the edition, public gate, active basis
+and any reading approval before and after reading. A duplicate read ID never
+replays the bytes. Use `GET /reads/{operation}` for the original operator's
+receipt under the same records prefix.
