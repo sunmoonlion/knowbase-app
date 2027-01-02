@@ -1,5 +1,216 @@
 {
   "$defs": {
+    "Observation": {
+      "additionalProperties": false,
+      "description": "One original source's evidence for this publication and edition only.",
+      "properties": {
+        "changes": {
+          "items": {
+            "enum": [
+              "release",
+              "effective",
+              "correction",
+              "withdrawal",
+              "expiry"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        },
+        "checked": {
+          "format": "date-time",
+          "title": "Checked",
+          "type": "string"
+        },
+        "disclosed": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disclosed"
+        },
+        "discovered": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discovered"
+        },
+        "effective": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        },
+        "gap": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gap"
+        },
+        "initial": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial"
+        },
+        "obtained": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Obtained"
+        },
+        "proof": {
+          "enum": [
+            "history",
+            "sequence",
+            "manifest",
+            "snapshot"
+          ],
+          "title": "Proof",
+          "type": "string"
+        },
+        "purposes": {
+          "items": {
+            "enum": [
+              "delegation",
+              "test"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Purposes",
+          "type": "array"
+        },
+        "record": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+          "title": "Record",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Since"
+        },
+        "source": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+          "title": "Source",
+          "type": "string"
+        },
+        "through": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Through"
+        },
+        "withdrawn": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Withdrawn"
+        }
+      },
+      "required": [
+        "source",
+        "record",
+        "revision",
+        "purposes",
+        "proof",
+        "changes",
+        "checked"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
     "RelatedPublication": {
       "additionalProperties": false,
       "description": "Another numbered publication of this issuer, identified to the edition.",
@@ -123,6 +334,17 @@
       "pattern": "^[a-z][a-z0-9_]{0,39}$",
       "title": "Kind",
       "type": "string"
+    },
+    "observation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Observation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "publication": {
       "anyOf": [

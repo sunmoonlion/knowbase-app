@@ -757,6 +757,147 @@
     "title": "ReferencesRead",
     "type": "object"
   },
+  "RoundAcceptance": {
+    "additionalProperties": false,
+    "properties": {
+      "digest": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Digest",
+        "type": "string"
+      },
+      "event": {
+        "format": "uuid",
+        "title": "Event",
+        "type": "string"
+      }
+    },
+    "required": [
+      "event",
+      "digest"
+    ],
+    "title": "RoundAcceptance",
+    "type": "object"
+  },
+  "RoundDelivery": {
+    "$defs": {
+      "DeliveredMember": {
+        "additionalProperties": false,
+        "description": "A member of the frozen demand, independent of the source's next round.",
+        "properties": {
+          "handoff": {
+            "format": "uuid",
+            "title": "Handoff",
+            "type": "string"
+          },
+          "line": {
+            "pattern": "^s[1-9][0-9]{0,3}$",
+            "title": "Line",
+            "type": "string"
+          },
+          "material_id": {
+            "format": "uuid",
+            "title": "Material Id",
+            "type": "string"
+          },
+          "member": {
+            "format": "uuid",
+            "title": "Member",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "version_no": {
+            "exclusiveMinimum": 0,
+            "title": "Version No",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "member",
+          "line",
+          "handoff",
+          "material_id",
+          "version_no",
+          "sha256"
+        ],
+        "title": "DeliveredMember",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "KnowFeed issues this receipt only after the entire round is delivered.",
+    "properties": {
+      "consent_revision": {
+        "exclusiveMinimum": 0,
+        "maximum": 10000,
+        "title": "Consent Revision",
+        "type": "integer"
+      },
+      "delivery_revision": {
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "title": "Delivery Revision",
+        "type": "integer"
+      },
+      "demand": {
+        "format": "uuid",
+        "title": "Demand",
+        "type": "string"
+      },
+      "event": {
+        "format": "uuid",
+        "title": "Event",
+        "type": "string"
+      },
+      "expected": {
+        "maximum": 1000,
+        "minimum": 1,
+        "title": "Expected",
+        "type": "integer"
+      },
+      "members": {
+        "items": {
+          "$ref": "#/$defs/DeliveredMember"
+        },
+        "maxItems": 1000,
+        "minItems": 1,
+        "title": "Members",
+        "type": "array"
+      },
+      "number": {
+        "format": "uuid",
+        "title": "Number",
+        "type": "string"
+      },
+      "subject": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Subject",
+        "type": "string"
+      },
+      "subscription": {
+        "format": "uuid",
+        "title": "Subscription",
+        "type": "string"
+      }
+    },
+    "required": [
+      "event",
+      "subject",
+      "subscription",
+      "consent_revision",
+      "number",
+      "delivery_revision",
+      "demand",
+      "expected",
+      "members"
+    ],
+    "title": "RoundDelivery",
+    "type": "object"
+  },
   "SourceReturn": {
     "additionalProperties": false,
     "description": "Locate a KnowFeed handoff without authorizing another fetch.",

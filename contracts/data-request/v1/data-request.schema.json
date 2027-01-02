@@ -1,5 +1,39 @@
 {
   "$defs": {
+    "Cycle": {
+      "additionalProperties": false,
+      "properties": {
+        "delivery_revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Delivery Revision",
+          "type": "integer"
+        },
+        "member": {
+          "format": "uuid",
+          "title": "Member",
+          "type": "string"
+        },
+        "number": {
+          "format": "uuid",
+          "title": "Number",
+          "type": "string"
+        },
+        "subscription": {
+          "format": "uuid",
+          "title": "Subscription",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription",
+        "number",
+        "delivery_revision",
+        "member"
+      ],
+      "title": "Cycle",
+      "type": "object"
+    },
     "DataRequest": {
       "additionalProperties": false,
       "description": "一样数据：主体（证券代码、机构编号；空是不限主体）、类型（细类，或只写大类）、\n期间规则、版本形态、格式、份数、是不是必需、要的读法、来源限制、多候选时的优先\n策略、表格类的表与列；事项与行业写了就是缩小范围；名字、说明（为什么要）、口径\n只展示。",
@@ -193,6 +227,17 @@
           "default": true,
           "title": "Required",
           "type": "boolean"
+        },
+        "selection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Selection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "source_query": {
           "anyOf": [
@@ -389,6 +434,17 @@
           "title": "Required",
           "type": "boolean"
         },
+        "selection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Selection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "start": {
           "format": "date",
           "title": "Start",
@@ -411,6 +467,33 @@
         "codes"
       ],
       "title": "FactRequest",
+      "type": "object"
+    },
+    "Fixed": {
+      "additionalProperties": false,
+      "properties": {
+        "material_id": {
+          "format": "uuid",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "version_no": {
+          "minimum": 1,
+          "title": "Version No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "material_id",
+        "version_no",
+        "sha256"
+      ],
+      "title": "Fixed",
       "type": "object"
     },
     "JsonValue": {},
@@ -594,6 +677,93 @@
         "kind"
       ],
       "title": "PeriodRule",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "description": "An offset on the valuation time is mandatory. Zero lag means no tolerance.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "cycle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cycle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fixed"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "initial_only": {
+          "default": false,
+          "title": "Initial Only",
+          "type": "boolean"
+        },
+        "max_age_seconds": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Age Seconds"
+        },
+        "mode": {
+          "enum": [
+            "fixed",
+            "as_of",
+            "latest",
+            "subscription"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "Selection",
       "type": "object"
     },
     "SourceQuery": {

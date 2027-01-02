@@ -70,14 +70,10 @@ recorded count in `ReferencesRead` before requesting processing.
   partitioned by app: a user token's `azp` only names the app acting for the
   user, and what an app sees is governed by the user's consent (`app:<app>`).
 
-Resolution append, replacement and refresh commit only against the revision read before
-resolving. If another write wins, the provider returns HTTP 409 `resolution_changed`
-without creating a revision or overwriting the winner. Callers must reload before
-retrying; this is not a completed proposal or a confirmation. Request/response schemas
-are unchanged: the expected base revision is an internal repository condition, not a
-new client field. This guards overlapping resolution work, not a user's edits based on
-an old page after the other write has already finished. It also does not make a timed-out
-append idempotent: replaying an existing need key still returns `need_key_taken`.
+Append, replacement, refresh and confirmation check the list revision in the
+write transaction. A stale write returns HTTP 409 `resolution_changed`. Read the
+original list before making a new decision. After an interrupted append, check
+the original need keys and revision without resending the operation.
 
 The owner's KnowBase web session handles personal uploads. App tokens can
 read authorized materials and versions. They cannot create or append a
@@ -256,6 +252,16 @@ output is live and the beneficiary still holds that version. `GET /outputs/looku
 returns the original write receipt for idempotent recovery. To use a released
 output as a method input the owner converts it to data and confirms its use.
 
+Market fact and metric queries select editions before ranking or computing
+values. KnowBase uses the authenticated application to distinguish workbench
+execution and lab testing. No client supplies a purpose. If the publication
+chain or applicable policy cannot establish the requested edition, the service
+returns `409 edition_unverified`. If a matching publication was corrected
+and the selected edition lacks an available table, the result is
+`409 reading_pending`. The function boundary reports a resource
+refusal. Reading an exact fact reference or a pinned input still checks the
+current entitlement without switching editions.
+
 When the workbench queries facts, reads references or calculates a metric, the
 registered operations `query_facts`, `read_facts` and `query_metric` require
 revision 2. Their `/api/internal/v1/functions/{name}/2` responses carry
@@ -345,16 +351,42 @@ operator retrieves any lost decision with `GET /receipts/{operation}`.
   vocabulary change changes the digest.
 - Replaces `knowbot-data-needs/v2` (never released).
 
-## Confirmation versus collection progress
+## Evidence for a requested edition
 
-A user-data confirmation is an authorization snapshot with a seven-day validity,
-not proof that a supply job was submitted or remains active. Resolution returns
-`to_confirm` while the requested material/reading is absent; it must not infer
-`waiting` from another task's unexpired confirmation. The consuming application
-tracks its own demand ID and polls Knowfeed for actual progress. Existing
-confirmations remain valid for authorized admission and grant renewal; this fix
-does not delete confirmation records or change the wire schema. Legacy stored
-`waiting` results should be refreshed before a new task proceeds.
+KnowBench delegations and KnowLab trials use the same `selection` on document
+and fact requests. A fixed edition pins the material, version and digest.
+An as-of selection requires continuous history through the offset-qualified
+instant. Latest checks the published policy and the requested maximum lag,
+including zero. A subscription identifies the subscription, round, delivery
+revision and member. An ordinary request without a selector still goes through
+KnowBase's edition check. The version number alone never establishes freshness.
+
+`user-data/v2` returns a finding for each candidate. Only a satisfied candidate
+under a current authorization can be bound to a grant. An unverified result
+does not justify collection. `awaiting_reading` means the required reading or
+fields are missing. The original is already available. Only eligible gaps can
+reach `to_confirm`. The consumer queries its own KnowFeed demand for progress.
+
+`POST /confirmations` requires both `resolution_id` and the integer `revision`
+for a list. Independent KnowFeed requests omit both. A confirmation lasts
+seven days. An executor can use the original approved gaps and unchanged
+bindings. Added items and changed editions require a new decision. The grant
+carries the reviewed list identity and revision, which consumers must check.
+On an owner refresh, KnowBase may propose a corrected edition in a new
+revision. Background refresh cannot replace a bound edition.
+
+The owner's library reads `GET /api/web/v1/library/verifications/{id}.{revision}.{position}`
+or the paged history at `GET /api/web/v1/library/materials/{id}/versions/{n}/verifications`.
+Position is zero-based. Current access is checked even for historical evidence.
+Opening either view never initiates acquisition, processing or a charge.
+
+KnowFeed provides source observations with the handoff under
+[original-evidence/v1](original-evidence/v1/origin.json). After delivery it
+records the actual members in `RoundDelivery` and sends the frozen proof once
+to `POST /supply-checks/rounds/{event}` under the internal user-data prefix.
+A lost response permits only `GET` at the same path. Match the
+`RoundAcceptance` against the original event and proof. A missing response
+remains unresolved. The operation cannot start a subscription or a fetch.
 
 ### Returning to a signed material use (`user-data/v2`)
 
