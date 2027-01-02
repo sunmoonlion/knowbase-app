@@ -587,7 +587,7 @@ Reading the notice does not close the task.
 
 ### Reviewing personal links to library objects
 
-The material detail and the customer's graph use the following routes under
+The material detail, organization result and personal graph share these routes under
 `/api/web/v1/library/objects/personal`. The owner always comes from the web
 session. These routes have no admin, service or public consumer. They do not
 request a reading, run a model, grant a right or change a public assertion.
@@ -596,6 +596,11 @@ request a reading, run a model, grant a right or change a public assertion.
   to open the sheet for an exact edition, `pending=true` for the review list,
   or `identity` for the reverse lookup from an object. An optional `at` checks
   a half-open time interval. An unknown end cannot imply ongoing validity.
+  To review one suggested entity, the organization result supplies the exact
+  edition plus both `work` and zero-based `position`. Each matching candidate
+  carries a `clue.citation` with the original task reference, reading, edition,
+  read receipt and authorized evidence line. A lost release or mismatch hides
+  the evidence and its private names. A targeted lookup then returns 404.
   The opaque `cursor` covers the current owner, selection and visible revisions.
 - `GET /objects` accepts `q` and `cursor`. Select a specific identity and
   authority from current, allowed results. A name alone does not identify
@@ -607,6 +612,10 @@ request a reading, run a model, grant a right or change a public assertion.
   Linking records a role and a term. Use the current object's time zone for
   date precision and UTC for a new private object. Corrections revise the
   original candidate. A stale decision returns a conflict.
+  For an organization suggestion include a nonblank `reason` of up to 500
+  characters. The server resolves the work and position from the candidate
+  and verifies the reading, excerpt and current decision again under lock.
+  Do not send a work ID, position or excerpt in the decision.
 - `GET /operations/{operation}` returns the owner's original decision number,
   action, time and revision without content. After an uncertain response
   check only this operation. Reopening sources always requires current access.
@@ -615,6 +624,9 @@ The personal view matches explicit identifiers from permitted originals or
 confirmed descriptions against approved identifiers at the evidence date.
 There is no write on browsing. Name matches, ambiguity and missing dates
 cannot create an automatic link. Exclusion applies to one evidence pair.
+An entity suggested by a model always requires personal review. An edit in
+the organization result replaces the suggestion. Discarding it removes it
+from review. Neither adoption nor review performs the other action.
 Unlinking keeps the original. Personal decisions participate in the owner's
 removal preview and are cleared in the edition's existing relations step.
 `app/domain/personal_objects.py` defines the requests and responses.
