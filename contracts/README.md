@@ -499,3 +499,50 @@ matches. `POST /{edition}/read` checks the edition, public gate, active basis
 and any reading approval before and after reading. A duplicate read ID never
 replays the bytes. Use `GET /reads/{operation}` for the original operator's
 receipt under the same records prefix.
+
+
+### Reviewing public relations and attributes
+
+In the same desk the assigned operator opens a domain to review assertions.
+These routes use the object governance prefix above.
+
+- `GET /{domain}/sources` lists eligible public versions. For an exact arrival
+  and assignment, `POST /{domain}/sources/{edition}/read` pins an original or
+  an approved rendition, part and read UUID. The matching operator uses
+  `GET /{domain}/source-reads/{operation}` for a receipt without content.
+  Appending `/facts` with the current assignment lists mapped observations
+  for the table rows in that delivery.
+- `GET /{domain}/records` and `GET /{domain}/records/{identity}` show scoped
+  objects and naming evidence. `GET /{domain}/assertions` supports one-hop
+  navigation and a review queue. Append `/{assertion}` to compare evidence,
+  decisions, conflicts and adoption progress.
+- `POST /{domain}/assertions/preview` checks the operator's read, one-based
+  line, evidence direction, effective interval, rule and named endpoints or
+  typed value. A standardized observation must match that table and row.
+  `POST /{domain}/assertions` binds an operation UUID, assignment, digest,
+  expected revision and reason. Submit a new proof or correct a returned
+  one. An independent reviewer reads the source and explicitly names the
+  proposal to approve, return or reject. Withdrawal names one approved proof.
+  Resolve an uncertain response with `GET /assertion-receipts/{operation}`.
+  The existing delivery worker advances adoption monotonically.
+
+### Object browser in the personal library
+
+Under `/api/web/v1/library/objects` the authenticated customer lists available
+domains and uses the record and assertion GET paths above. Search accepts
+`q`, `entity`, a zoned instant `at` and a scoped cursor. Assertion lists
+require an identity and can restrict direction, predicate and time. Only
+current, adopted public support contributes to these views. Withdrawal
+updates the visible revision immediately. Pending proposals and staff
+identifiers stay in the desk.
+
+From the explanation, `POST /{domain}/assertions/{assertion}/read` supplies
+the evidence ID, digest, optional instant and a new operation ID. The service
+rechecks the edition, read permission and current relationship before
+returning one line. Recover an interrupted read through
+`GET /reads/{operation}`, which only returns the customer's own receipt.
+
+The server models are in `app/domain/object_assertions.py`. The library owns
+the shared browser view, query types and `contracts/object-view.ts`.
+`scripts/export_browser_views.py` generates their admin copies. The desk
+validates its additional fields in `contracts/object-assertions.ts`.
