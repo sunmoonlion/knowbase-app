@@ -583,3 +583,39 @@ only the event ID. The existing reading notice service uses that operation to
 check delivery. The inbox returns to `/library?feedback={key}`. A request for
 details also appears in the owner's pending work until the response is saved.
 Reading the notice does not close the task.
+
+
+### Reviewing personal links to library objects
+
+The material detail and the customer's graph use the following routes under
+`/api/web/v1/library/objects/personal`. The owner always comes from the web
+session. These routes have no admin, service or public consumer. They do not
+request a reading, run a model, grant a right or change a public assertion.
+
+- `GET` lists links for current holdings. Supply both `material` and `version`
+  to open the sheet for an exact edition, `pending=true` for the review list,
+  or `identity` for the reverse lookup from an object. An optional `at` checks
+  a half-open time interval. An unknown end cannot imply ongoing validity.
+  The opaque `cursor` covers the current owner, selection and visible revisions.
+- `GET /objects` accepts `q` and `cursor`. Select a specific identity and
+  authority from current, allowed results. A name alone does not identify
+  an object. Creating a private name does not create a public alias.
+- `POST` applies one `link`, `create`, `defer`, `exclude` or `unlink`.
+  Supply the material, version, operation, evidence digest, candidate and
+  expected personal revision. A new manual link uses the sheet digest,
+  a null candidate and revision zero. The new candidate ID is the operation.
+  Linking records a role and a term. Use the current object's time zone for
+  date precision and UTC for a new private object. Corrections revise the
+  original candidate. A stale decision returns a conflict.
+- `GET /operations/{operation}` returns the owner's original decision number,
+  action, time and revision without content. After an uncertain response
+  check only this operation. Reopening sources always requires current access.
+
+The personal view matches explicit identifiers from permitted originals or
+confirmed descriptions against approved identifiers at the evidence date.
+There is no write on browsing. Name matches, ambiguity and missing dates
+cannot create an automatic link. Exclusion applies to one evidence pair.
+Unlinking keeps the original. Personal decisions participate in the owner's
+removal preview and are cleared in the edition's existing relations step.
+`app/domain/personal_objects.py` defines the requests and responses.
+`contracts/personal-objects.ts` in the web client validates the responses.
