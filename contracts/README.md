@@ -604,6 +604,23 @@ request a reading, run a model, grant a right or change a public assertion.
   A lost release or mismatch hides
   the evidence and its private names. A targeted lookup then returns 404.
   The opaque `cursor` covers the current owner, selection and visible revisions.
+- `GET /graph/records` powers **My linked objects**. Only currently authorized
+  automatic and confirmed associations contribute names, types, ordering and
+  counts. Filter with `q`, `entity` and `at`. Exact identifiers precede
+  substring matches. The most recent linked material update sorts first,
+  with identity as the tie breaker. The returned types describe the personal
+  scope at that time. Private names use the personal object ID as the display
+  identifier. Public names keep their namespace and domain.
+- `GET /graph/records/{identity}` opens that object's profile and the
+  applicable public name history. `GET /graph/assertions` expands one hop
+  for `identity`, optionally narrowed by `direction`, `predicate` and `at`.
+  The timeline uses the same descending effective dates. Both lists accept
+  `cursor`. Changing users, filters or visible membership invalidates the page.
+  Selecting a relation reads its original line via the reverse lookup above,
+  supplying `candidate` and `revision` together with `identity` and the same
+  time selection. A changed decision or missing endpoint closes the detail.
+  Conflicts remain for review outside confirmed results. Public counts and
+  order are independent of all these personal results.
 - `GET /objects` accepts `q` and `cursor`. Select a specific identity and
   authority from current, allowed results. A name alone does not identify
   an object. Creating a private name does not create a public alias.
