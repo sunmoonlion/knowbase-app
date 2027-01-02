@@ -8,6 +8,8 @@ KnowBase 资料详情页以本人会话请求 `/api/web/v1/library` 下的 `GET 
 
 版本下的人员查阅数只计该过程、该版的内容回执，格式查询单列。撤回预览汇总整个过程的交付与在途记录。资格检查、签出授权、任务绑定与归档许可限制均不能证明内容已经交付。
 
+本人在「使用记录」或资料详情展开智能整理读取时，沿原回执查看费用。`reading.kind=organization` 的 `bill` 仅在本人、版本和摘要、读取号、任务、请求、修订及已确认的用量依据相符时返回 `currency` 和 `billing_reference`。其余返回 `null`，保留读取回执并提示待核。所有者查看他人的使用时不返回 `reading` 内容。和整理详情共用 `knowservice.usage`，点开时只交账单引用、币种、账务页签和来源应用，KnowService 重新核对当前本人。重查不重复派工或计量。
+
 ## 原文检索
 
 阅读页只查本人打开的版本。会话与专家通过工作台的 `search_evidence` 请求本次范围内的原文证据，查询定义和版本由 `knowbase-backend/app/scripts/export_query_bindings.py` 导出。业务接口不接收搜索引擎的数据集编号或外部文档编号。读法授权和证据位置按原资料版本复核。
