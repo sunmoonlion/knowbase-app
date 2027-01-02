@@ -546,3 +546,40 @@ The server models are in `app/domain/object_assertions.py`. The library owns
 the shared browser view, query types and `contracts/object-view.ts`.
 `scripts/export_browser_views.py` generates their admin copies. The desk
 validates its additional fields in `contracts/object-assertions.ts`.
+
+
+### Reporting a public relationship or attribute
+
+The report form in the personal library uses the object browser prefix above.
+The authenticated user reviews a public citation, the displayed statement and
+their own message. `POST /{domain}/assertions/{assertion}/feedback` accepts
+`operation`, `expected` (the published revision), `support`, `digest`, optional
+`at`, `message` and explicit `disclose: true`. A change to the visible evidence
+requires a fresh comparison. Private material and identity fields are rejected.
+
+The user opens `GET /feedback` (optionally by `assertion` and `cursor`) or
+`GET /feedback/{key}`. A request for details allows a personal response at
+`POST /feedback/{key}` with the current case revision in `expected`, its digest,
+a fresh operation, a message and disclosure confirmation. The original
+correspondence remains available if the public evidence is no longer visible.
+
+The governance desk uses `/api/admin/v1/user-data/objects`. Authorized reviewers
+open `GET /{domain}/feedback` (cursor, open by default, `open_only=false` for all)
+and `GET /{domain}/feedback/{key}`. A response at `POST /{domain}/feedback/{key}`
+adds the current assignment and an action (`accept`, `request` or `resolve`) to
+the response fields above. A reviewer cannot decide their own report.
+An answer does not change the published statement. A correction goes through
+the separate evidence review.
+
+Each side uses `GET /feedback-receipts/{operation}` under its own prefix to
+recover an interrupted submission. The receipt identifies the case, domain,
+action, revision, operation and decision time. The desk checks the original
+domain assignment again. A lookup never submits a response.
+`app/domain/object_feedback.py` owns the HTTP models. The browser export above
+shares the thread, receipts and response controls with the desk.
+
+Each reviewer decision records a `knowledge.object_feedback.v1` task containing
+only the event ID. The existing reading notice service uses that operation to
+check delivery. The inbox returns to `/library?feedback={key}`. A request for
+details also appears in the owner's pending work until the response is saved.
+Reading the notice does not close the task.
